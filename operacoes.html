@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211750">
+<title>Athena · Operações básicas</title>
+<style>
+:root{color-scheme:light;--ink:#21183c;--muted:#615875;--purple:#5635b6;--deep:#23174f;--cream:#f7f5fc;--line:#e4ddf1;--lime:#d7f67e;--surface:#fff;--shadow:0 9px 25px #4131700d;font-family:"Trebuchet MS",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink)}[hidden]{display:none!important}button,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #8c57e8;outline-offset:3px}button{transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}button:not(:disabled):active{transform:translateY(2px)}h1,h2,h3,p{margin:0}p{line-height:1.5}button,label,select{touch-action:manipulation}.skip{position:fixed;top:6px;left:8px;z-index:9;background:white;padding:10px;transform:translateY(-150%)}.skip:focus{transform:none}
+.top{background:#fff;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}.top-inner{max-width:1440px;padding:0 42px;margin:auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;border:0;background:none;padding:0;text-align:left;color:var(--ink);font-size:21px;font-weight:900;line-height:1.1}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-top:4px}.brand-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:var(--deep);color:var(--lime);font-size:25px}.tools,.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.tool,.soft,.primary,.dark,.lime,.tabs button{min-height:44px;border-radius:12px;padding:9px 14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px}.tool,.soft,.tabs button{color:var(--deep);background:white;border:1px solid var(--line)}.tool:hover,.soft:hover,.tabs button:hover{background:#f0eafd;border-color:#bca8ed}.tool .symbol{font-size:19px;line-height:1}.tool .mini-clock{color:var(--purple);font-variant-numeric:tabular-nums}.primary,.dark{border:1px solid transparent;background:var(--purple);color:white}.primary:hover,.dark:hover{background:#422492}.lime{background:var(--lime);color:#222e16;border:0}.lime:hover{background:#edffa8}.container{max-width:1440px;padding:28px 42px 46px;margin:0 auto}.layout{display:grid;grid-template-columns:241px minmax(0,1fr);gap:25px;align-items:start}.rail{border:1px solid var(--line);border-radius:20px;padding:17px 13px;background:#fff;box-shadow:var(--shadow)}.rail-heading{font-size:15px;font-weight:900;margin:1px 8px 12px}.rail nav{display:grid;gap:5px}.nav-btn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;color:var(--ink);min-height:58px;padding:7px 8px;border:1px solid transparent;border-radius:12px;background:white;font-size:15px;font-weight:850}.nav-btn:hover{background:#f7f3fd}.nav-btn[aria-current="page"]{background:#f0e8fc;border-color:#ded0f6;color:#48269a}.nav-btn small{display:block;margin-top:2px;color:var(--muted);font-size:12px;font-weight:650}.nav-icon{display:grid;place-items:center;flex:0 0 35px;height:35px;border-radius:10px;font-size:22px;background:var(--tile);color:var(--tileInk);font-weight:900}.progress-box{margin:14px 6px 0;padding:13px 8px 3px;border-top:1px solid var(--line)}.progress-label{display:flex;justify-content:space-between;align-items:center;gap:5px;color:var(--muted);font-size:13px;font-weight:750}.meter{height:8px;border-radius:20px;background:#ece6f7;overflow:hidden;margin:8px 0}.meter span{display:block;height:100%;background:#7352d2;border-radius:20px;transition:width .25s}.main-area{min-width:0}.hero{min-height:319px;background:linear-gradient(112deg,#21164b 15%,#342070 63%,#503890);border-radius:24px;position:relative;overflow:hidden;color:white;display:flex;align-items:center;isolation:isolate;box-shadow:0 14px 25px #2f1b591a}.hero:before{content:"";z-index:-1;position:absolute;inset:0;background-image:radial-gradient(#dccaff38 1px,transparent 1px);background-size:20px 20px;mask-image:linear-gradient(90deg,transparent 47%,black)}.hero-text{padding:36px 0 36px 37px;position:relative;z-index:1;width:59%;max-width:600px}.eyebrow{display:block;color:#d9caef;font-size:12px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;margin-bottom:11px}.hero h1{font-size:clamp(38px,4.1vw,62px);letter-spacing:-.055em;line-height:1.01;margin-bottom:13px}.hero p{color:#eee6ff;font-size:clamp(16px,1.5vw,20px);max-width:410px;margin-bottom:21px}.hero .lime{padding:12px 16px;min-height:50px}.hero-art{position:absolute;right:3%;width:40%;height:100%;top:0;pointer-events:none}.orbit{position:absolute;width:85%;height:60%;left:8%;top:20%;border:1px solid #c9b3fc60;border-radius:50%;transform:rotate(-35deg)}.orbit.second{transform:rotate(31deg)}.art-token{position:absolute;display:grid;place-items:center;width:clamp(49px,7.6vw,104px);aspect-ratio:1;border-radius:23%;background:var(--art);color:var(--artInk);font-size:clamp(36px,6.5vw,82px);font-weight:900;line-height:1;box-shadow:0 8px 0 var(--edge),0 18px 23px #160c4370;transform:rotate(var(--tilt));border-top:2px solid #ffffff72}.art-add{left:18%;top:21%;--art:#daf881;--artInk:#34451b;--edge:#91ba47;--tilt:-15deg}.art-sub{left:61%;top:16%;--art:#ffceef;--artInk:#781760;--edge:#c475af;--tilt:15deg}.art-mul{left:43%;top:58%;--art:#ab94ff;--artInk:#2e165e;--edge:#775fcf;--tilt:13deg}.art-div{left:74%;top:57%;width:clamp(42px,5.7vw,75px);font-size:clamp(29px,4.9vw,58px);--art:#94e9f5;--artInk:#15455e;--edge:#4ba2bd;--tilt:-14deg}.sparkle{position:absolute;color:#e4d9ff;font-size:28px}.sparkle.a{left:6%;top:63%}.sparkle.b{right:4%;top:34%;font-size:18px}.sparkle.c{left:48%;top:10%;font-size:17px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:26px 0 13px}.section-head h2{font-size:27px;letter-spacing:-.035em}.section-head p{font-size:14px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.lesson-card,.review-card{border:1px solid var(--line);background:white;border-radius:17px;text-align:left;color:var(--ink);box-shadow:var(--shadow)}.lesson-card{display:flex;min-width:0;min-height:145px;flex-direction:column;align-items:flex-start;gap:5px;padding:13px;position:relative}.lesson-card:hover,.review-card:hover{border-color:#aa92e6;box-shadow:0 8px 24px #5635b61a}.lesson-card .nav-icon{width:42px;flex-basis:auto;height:42px;margin-bottom:4px;font-size:26px}.lesson-card strong{font-size:18px;letter-spacing:-.025em}.lesson-card .card-short,.review-card small{font-size:13px;color:var(--muted);line-height:1.35}.card-arrow{position:absolute;right:13px;top:15px;color:var(--purple);font-weight:900}.review-card{margin-top:12px;width:100%;display:flex;align-items:center;gap:13px;padding:12px 14px}.review-card strong,.review-card small{display:block}.review-card .open-arrow{margin-left:auto;font-weight:900;color:var(--purple)}
+.lesson-head{display:flex;align-items:center;gap:14px;margin-bottom:13px;padding:16px 19px;background:white;border:1px solid var(--line);border-radius:19px}.lesson-head .nav-icon{flex-basis:53px;height:53px;font-size:34px}.lesson-head h1{font-size:clamp(28px,4vw,44px);line-height:1.07;letter-spacing:-.045em}.lesson-head p{color:var(--muted);margin-top:3px}.tabs{display:flex;gap:8px;margin:0 0 13px}.tabs button[aria-pressed="true"]{color:white;background:var(--deep);border-color:var(--deep)}.panel{background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);min-width:0}.learn-grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(205px,1fr);gap:12px;align-items:start}.demo,.explain,.activity,.finish{padding:clamp(14px,2.1vw,23px)}.demo h2,.activity h2,.finish h2{font-size:clamp(24px,3vw,36px);line-height:1.1;letter-spacing:-.035em}.kicker{color:var(--purple);display:block;font-size:13px;font-weight:900;margin-bottom:6px}.promise{margin:8px 0 13px;font-size:17px;color:var(--muted)}.demo-flow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:13px}.action-btn{min-width:160px}.explain{background:#f1eafb;border-color:#ddcef4}.explain h3{font-size:21px;margin:0 0 7px}.explain p{font-size:16px;color:#544568}.explain .example-nav{margin-top:17px}.example-nav button{padding:7px 10px}.example-nav button[aria-pressed="true"]{border-color:#8459cd;color:#48269a;background:#e8dcfb}
+.visual{background:#f9f7fe;border:1px solid #e7ddf5;border-radius:15px;padding:12px;min-width:0}.visual-label{font-weight:850;font-size:14px;color:#504060;margin-bottom:6px}.visual-sets{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;min-height:74px}.set{border:1px solid #d9cdef;border-radius:10px;background:white;padding:7px;min-width:57px;flex:1 1 62px}.set-title{display:block;font-weight:850;font-size:12px;color:#655375;margin-bottom:5px}.pieces{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:24px}.piece{width:30px;height:30px;border-radius:7px;background:#aa8ef3;border:1px solid #7653ca;box-shadow:inset 0 -3px #724db642}.piece[data-manip]{padding:0;cursor:pointer}.piece[data-manip]:hover{outline:2px solid #5934ad;outline-offset:1px}.piece.alt{background:#a5e6ae;border-color:#4b9e61;box-shadow:inset 0 -3px #3d8b6345}.piece.removed{background:#fff0f1;border:1px dashed #a95b6b;box-shadow:none;position:relative}.piece.removed:after{position:absolute;content:"×";inset:0;text-align:center;color:#a1384f;font-size:19px;line-height:28px}.visual-message{color:#4e3a65;font-size:15px;font-weight:750;margin-top:8px}.formula{font-size:clamp(30px,4.2vw,48px);line-height:1.14;font-weight:900;letter-spacing:.015em;color:var(--deep);margin:8px 0}.exercise-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.exercise-bar .kicker{margin:0}.exercise-index{display:flex;gap:5px;flex-wrap:wrap}.exercise-index button{min-width:34px;min-height:37px;padding:4px;border-radius:9px;background:#faf7ff;border:1px solid var(--line);color:var(--deep);font-weight:850}.exercise-index button.done{background:#e8f9e8;border-color:#93d099;color:#205b2b}.exercise-index button[aria-current="step"]{outline:2px solid #8f64d9;outline-offset:1px}.activity h2{margin-top:12px}.question{font-size:clamp(18px,2.5vw,24px);color:#483f5c;margin:9px 0 3px;max-width:740px}.answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px;gap:9px;margin:13px 0}.choice{min-height:54px;border:1px solid #d8caee;border-radius:12px;background:#f8f4ff;color:var(--deep);font-size:24px;font-weight:900}.choice:hover:not(:disabled){background:#ede2ff;border-color:#aa8edd}.choice.wrong{background:#fff0e8;border-color:#d3895c;color:#803a14}.choice.right{background:#ddf6df;border-color:#70b978;color:#1c602b;opacity:1}.feedback{min-height:26px;font-size:16px;color:var(--muted);margin-bottom:8px}.feedback.right{color:#215f30;font-weight:800}.feedback.wrong{color:#784221;font-weight:750}.help{max-width:740px;margin-top:13px}.help>.visual{margin:8px 0}.finish p{margin:10px 0 16px;font-size:18px;color:var(--muted)}
+dialog{color:var(--ink);border:1px solid var(--line);border-radius:19px;box-shadow:0 20px 70px #16112970;padding:0;overscroll-behavior:contain}dialog::backdrop{background:#161027b8}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:13px 17px;background:#fff;border-bottom:1px solid var(--line)}.dialog-head h2{font-size:23px}.board{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:#161137}.board[open]{display:flex;flex-direction:column}.board .dialog-head{padding:8px 14px}.board-toolbar{padding:7px 14px;background:#f0e9fb;gap:7px}.board-toolbar .soft{min-height:40px;padding:5px 10px}.board-toolbar button[aria-pressed="true"]{background:#e2d4f8;border-color:#946ad6}.palette{display:flex;gap:4px}.palette button{border-radius:50%;border:2px solid white;background:var(--swatch);width:34px;height:34px;box-shadow:0 0 0 1px #766984}.palette button[aria-pressed="true"]{background:var(--swatch);box-shadow:0 0 0 2px #402b62}.board-context{background:#21184c;color:#fff;padding:6px 14px;font-size:14px;white-space:normal}.canvas-wrap{position:relative;flex:1;min-height:0;background-color:#171335;background-image:linear-gradient(#a79fd21a 1px,transparent 1px),linear-gradient(90deg,#a79fd21a 1px,transparent 1px);background-size:25px 25px}.canvas-wrap canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}.timer{width:min(440px,calc(100vw - 24px))}.timer-body{padding:15px 17px 20px}.timer-face{display:block;font-size:clamp(48px,10vw,74px);font-weight:900;line-height:1.12;letter-spacing:-.06em;font-variant-numeric:tabular-nums;text-align:center;color:var(--deep);margin:3px 0 11px}.timer-settings{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:13px;font-size:15px}.timer-settings select{padding:7px;border:1px solid var(--line);border-radius:8px;background:#faf7ff;color:var(--ink)}.timer-settings label:last-child{margin-left:auto}.timer-settings input{accent-color:var(--purple)}.timer-body p{margin:10px 0 0;color:var(--muted);font-size:14px}.timer-msg{font-weight:850;color:var(--deep);min-height:22px}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:1050px){.top-inner,.container{padding-left:22px;padding-right:22px}.layout{grid-template-columns:205px minmax(0,1fr);gap:16px}.hero-text{padding-left:26px}.cards{gap:8px}.lesson-card{padding:10px}.lesson-card strong{font-size:16px}}
+@media(max-width:830px){.layout{grid-template-columns:1fr}.rail{padding:9px 10px}.rail-heading,.nav-btn small,.progress-box{display:none}.rail nav{grid-template-columns:repeat(6,1fr)}.nav-btn{justify-content:center;min-height:47px;padding:4px;font-size:13px;gap:4px}.nav-icon{flex-basis:25px;height:27px;font-size:18px}.container{padding-top:14px}.hero-art{right:6%;width:38%}.hero-text{width:63%}}
+@media(max-width:570px){.top-inner,.container{padding-left:10px;padding-right:10px}.top-inner{min-height:62px;gap:5px}.brand{font-size:16px;gap:5px}.brand small{display:none}.brand-mark{width:33px;height:33px;border-radius:9px;font-size:19px}.tools{gap:4px}.tool{font-size:12px;padding:5px 7px;gap:4px;min-height:40px}.tool .symbol{font-size:15px}.tool .mini-clock:empty{display:none}.tool .full-label{display:none}.rail nav{grid-template-columns:repeat(3,1fr);gap:3px}.nav-btn{justify-content:flex-start;padding-left:6px;min-height:37px}.layout{gap:10px}.hero{min-height:243px;border-radius:17px}.hero-text{padding:18px 0 18px 15px;width:68%}.hero h1{font-size:clamp(32px,8.25vw,44px)}.hero p{font-size:15px;margin-bottom:13px}.hero .eyebrow{font-size:10px}.hero .lime{min-height:44px;font-size:14px}.hero-art{right:3%;width:32%}.art-add{left:4%;top:24%}.art-sub{left:50%;top:15%}.art-mul{left:11%;top:62%}.art-div{left:59%;top:64%}.section-head{margin-top:17px;align-items:start}.section-head h2{font-size:22px}.section-head p{text-align:right;font-size:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-card{min-height:117px}.learn-grid{grid-template-columns:1fr}.lesson-head{padding:11px}.lesson-head .nav-icon{flex-basis:44px;height:44px;font-size:27px}.choice{font-size:22px}.board-toolbar{padding-left:6px;padding-right:6px}.board-toolbar .soft{font-size:13px;padding-left:6px;padding-right:6px}}
+:fullscreen .container,.presentation .container{max-width:none}.presentation .layout{grid-template-columns:1fr}.presentation .rail{display:none}.presentation .main-area{width:100%;max-width:1450px;margin:auto}.presentation .learn-grid{grid-template-columns:minmax(0,2fr) minmax(210px,1fr)}@media(max-width:570px){.presentation .learn-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+.tabs{flex-wrap:wrap}.algorithm{padding:clamp(15px,2.2vw,24px)}.algorithm h2{font-size:clamp(23px,3vw,35px);letter-spacing:-.035em;line-height:1.15}.algorithm h3{font-size:21px}.algorithm .promise{margin:6px 0 15px}.algo-examples{margin-bottom:15px}.algo-examples button[aria-pressed="true"]{background:#efe6ff;border-color:#9d7ad6;color:#42228a}.algo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,1.22fr);gap:14px;align-items:start}.algo-board,.algo-work{border:1px solid var(--line);border-radius:15px;min-width:0;padding:12px;background:#faf7ff}.algo-board{color:var(--deep);overflow:auto;text-align:center}.algo-board .kicker{margin-bottom:7px}.algo-paper{display:grid;--cell:clamp(25px,4vw,42px);grid-template-columns:repeat(var(--columns),var(--cell));grid-auto-rows:var(--cell);justify-content:center;margin:auto;font-family:ui-monospace,monospace;font-size:clamp(19px,3.2vw,29px);font-weight:850;line-height:1;font-variant-numeric:tabular-nums;width:max-content;min-width:100%}.algo-cell{display:grid;place-items:center;border-radius:6px;white-space:nowrap;z-index:1}.algo-cell.active{background:#e7d8ff;color:#452391}.algo-cell.target{border:2px dashed #906acb;background:#fff;color:#5635b6}.algo-cell.carry{color:#7b3e18;font-size:.68em}.algo-cell.shift{color:#245838;background:#e3f5df}.algo-cell.rule,.algo-cell.divider{border-radius:0;z-index:0}.algo-cell.rule{border-bottom:2px solid #493666}.algo-cell.divider{border-left:2px solid #493666}.algo-cell.result{color:#235b31}.algo-work{background:white}.algo-work h3{margin:3px 0 7px}.algo-explanation,.algo-message{color:var(--muted);font-size:15px}.algo-explanation{border-left:3px solid #9a79d7;padding-left:9px;margin-bottom:9px}.algo-message{margin-top:8px}.algo-message.retry{color:#7d411d;font-weight:700}.algo-form{margin-top:10px}.algo-form input{width:85px;min-height:44px;border:1px solid #bca8e1;border-radius:9px;color:var(--deep);padding:5px 9px;background:#fcfaff;font:850 20px system-ui}.algo-actions{margin-top:10px}.algo-actions button{font-size:14px;padding:7px 10px}.algo-result{background:#e9f8e8;color:#235b31;font-size:19px;font-weight:850;border-radius:10px;padding:8px 11px;margin:7px 0}.algo-footer{margin-top:15px}.algo-inline{max-width:none}
+@media(max-width:650px){.algo-grid{grid-template-columns:1fr;gap:8px}.algo-board,.algo-work{padding:8px}.algo-paper{--cell:32px}.algo-board .kicker{margin-bottom:3px}.algo-examples .soft{padding-left:9px;padding-right:9px}.algo-inline{padding:9px}}
+.module-meter{display:block;width:100%;color:var(--ink);min-width:0}.module-meter-label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:780;line-height:1.25}.module-meter-label strong{font-variant-numeric:tabular-nums;white-space:nowrap}.module-meter progress{display:block;width:100%;height:10px;margin-top:6px;border:0;border-radius:20px;appearance:none;background:#ebe4f6;overflow:hidden}.module-meter progress::-webkit-progress-bar{background:#ebe4f6;border-radius:20px}.module-meter progress::-webkit-progress-value,.module-meter progress::-moz-progress-bar{background:#7250c8;border-radius:20px}.module-meter progress::-webkit-progress-value{background:#7250c8;border-radius:20px}.module-meter[data-complete="true"] progress::-webkit-progress-value{background:#408855}.module-meter[data-complete="true"] progress::-moz-progress-bar{background:#408855}.lesson-card{min-height:164px}.lesson-card .module-meter{margin-top:auto;padding-top:8px}.lesson-head .module-meter{margin-left:auto;width:min(37%,270px)}.stage-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}.stage-button{display:grid;text-align:left;gap:3px;min-height:54px;padding:7px 9px;border:1px solid var(--line);border-radius:11px;background:#faf7ff;color:var(--deep);font-size:14px;font-weight:850}.stage-button[aria-current="step"]{background:#ede2ff;border-color:#956acc}.stage-button small{color:var(--muted);font-size:12px}.practice-pieces.first-pieces{margin:9px 0 13px}.stage-note{margin-bottom:8px;color:var(--muted);font-size:15px}.exercise-bar{gap:7px}.exercise-index button{min-width:35px;min-height:41px}.practice-entry{margin-top:11px}.practice-entry label{font-weight:800}.practice-entry input{width:100px;min-height:48px;border:1px solid #bca8e1;border-radius:10px;color:var(--deep);padding:6px 10px;background:#fcfaff;font:850 21px system-ui}.practice-entry .row{margin-top:6px}.input-mode{background:none;color:#52348b;font-weight:800;border:0;min-height:40px;padding:5px 0;text-decoration:underline;text-underline-offset:3px}.pieces.numbered .piece:not(.removed){display:grid;place-items:center;color:#1d1234;font:850 14px system-ui}.demo-flow [data-action=counts][aria-pressed=true]{background:#ede2ff;border-color:#956acc}
+@media(max-width:570px){.lesson-head{flex-wrap:wrap}.lesson-head .module-meter{width:100%;margin-left:0}.lesson-card{min-height:143px}.stage-button{font-size:12px;padding:5px;min-height:52px}.stage-button small{font-size:11px}.exercise-index button{min-width:36px}}
+.number-feature{margin:12px 0}.number-feature .module-meter{width:min(20%,155px);margin-left:auto}.number-feature .open-arrow{margin-left:0}.nav-icon{white-space:nowrap}.nav-btn[data-go="num"] .nav-icon,.number-feature .nav-icon,.lesson-head .nav-icon[data-number]{font-size:15px;letter-spacing:-.05em}.order-tabs{margin:8px 0 13px}.order-tabs button[aria-pressed=true]{background:#e7defa;border-color:#956acc}.exchange-rule{font-size:clamp(22px,3.5vw,37px)}.exchange-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.exchange-box{min-height:102px;background:#faf7ff;border:1px solid var(--line);color:var(--deep);border-radius:12px;padding:9px}.number-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.number-chip{color:#3c2674;display:grid;place-items:center;border:1px solid #ad94e2;background:#e4d7ff;border-radius:8px;font-size:16px;font-weight:900;min-width:31px;height:32px}.number-chip.swapped,.number-chip[aria-pressed=true]{background:#d7f3c9;border-color:#75a960;color:#305521}.count-chips .number-chip{min-width:42px;height:42px}.number-columns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:10px 0}.number-column{display:grid;justify-items:center;align-content:start;gap:4px;min-width:0;text-align:center;padding:5px 2px;background:#f6f1ff;border:1px solid #e2d8f3;border-radius:10px}.number-column.active{background:#e7dcff;border-color:#8464bf}.column-name{display:grid;gap:3px;align-content:start;min-height:43px;color:var(--deep);font-size:12px}.column-name b{font-size:13px}.column-digit{font-size:clamp(22px,4vw,37px);line-height:1.08;color:var(--deep)}.number-column .soft{min-height:40px;width:90%;padding:2px}.number-result{padding:0 0 9px}.number-result p{font-weight:800}.number-hint{margin-top:10px;padding:8px 10px;color:#4d3c64;background:#f4effb;border-radius:10px}.practice-entry input.words-entry{width:min(430px,100%)}.number-lesson .practice-entry input:not(.words-entry){width:135px}.number-lesson .feedback{margin-top:7px}
+@media(min-width:571px) and (max-width:830px){.rail nav{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:520px){.column-name{font-size:10px;min-height:52px}.column-name b{font-size:12px}.number-columns{gap:3px}.number-column{padding-inline:1px}.exchange-grid{gap:5px}.exchange-box{font-size:13px}.number-feature .module-meter{width:45px}.order-tabs{gap:5px}.order-tabs .soft{padding:4px 7px;min-height:40px}.number-feature{gap:8px}}
+.line-settings{margin-bottom:12px}.line-settings label{font-weight:800}.line-settings select{font:inherit;max-width:100%;padding:9px 8px;border:1px solid #c0ace5;border-radius:8px;background:#faf7ff;color:var(--deep)}.numeric-line{--line-height:54px;display:grid;grid-template-columns:repeat(var(--points),minmax(0,1fr));position:relative;align-items:stretch;margin:13px 0 8px;padding:0 9px;border-radius:12px;background:#f4effd;color:var(--deep);isolation:isolate}.numeric-line::before{content:"";position:absolute;top:21px;left:9px;right:12px;height:3px;background:#7250af;z-index:-1}.numeric-line::after{content:"";position:absolute;top:17px;right:10px;width:8px;height:8px;border-top:3px solid #7250af;border-right:3px solid #7250af;transform:rotate(45deg);z-index:-1}.line-tick{position:relative;display:grid;place-items:end center;min-width:0;min-height:var(--line-height);padding:0 0 5px;border:1px solid transparent;border-radius:8px;background:none;color:inherit;font:850 clamp(10px,2.55vw,19px)/1 system-ui;white-space:nowrap;font-variant-numeric:tabular-nums}.line-tick::before{content:"";position:absolute;top:15px;left:50%;width:2px;height:13px;border-radius:3px;background:#7250af;transform:translateX(-50%)}button.line-tick:hover{background:#dcd1f2}.line-tick.crossed:not(.current){background:#ede3ff}.line-tick.current{background:#dac8ff;border-color:#ae92e5}.line-tick.current::before,.line-tick.origin::before{top:14px;width:13px;height:13px;border-radius:50%;background:#5730a5}.line-tick.origin:not(.current)::before{background:#fbf9ff;box-shadow:inset 0 0 0 2px #5730a5}.numeric-line.compact .line-tick{font-size:clamp(11px,2.5vw,18px)}.line-position{min-height:24px;margin:7px 0;color:var(--deep);font-weight:760}.line-move{margin:8px 0 13px}.line-path{font-variant-numeric:tabular-nums;color:var(--muted);overflow-wrap:anywhere}.line-help{margin-top:13px;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fcfaff}.line-help h3{font-size:18px;margin-bottom:4px}.number-lesson .stage-nav:has([data-stage="3"]){grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:570px){.number-lesson .stage-nav:has([data-stage="3"]){grid-template-columns:repeat(2,minmax(0,1fr))}.numeric-line{padding:0 6px}.numeric-line::before{left:6px;right:8px}.numeric-line::after{right:6px}.line-help{padding:6px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Ir para a aula</a>
+<header class="top">
+  <div class="top-inner">
+    <button class="brand" id="homeBrand" type="button"><span class="brand-mark" aria-hidden="true">✦</span><span>Athena<small>Matemática interativa</small></span></button>
+    <div class="tools" aria-label="Ferramentas">
+      <button class="tool" id="boardOpen" type="button"><span class="symbol" aria-hidden="true">✎</span> Lousa</button>
+      <button class="tool" id="timerOpen" type="button"><span class="symbol" aria-hidden="true">◷</span> <span>Cronômetro</span><span class="mini-clock" id="miniClock"></span></button>
+      <button class="tool" id="full" aria-label="Tela cheia" title="Tela cheia" type="button"><span class="symbol" aria-hidden="true">⛶</span><span class="full-label">Tela cheia</span></button>
+    </div>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="rail">
+    <div class="rail-heading">Trilha de aprendizagem</div>
+    <nav id="navigation" aria-label="Aulas"></nav>
+    <div class="progress-box" aria-label="Progresso do curso">
+      <div class="progress-label"><span>Meu progresso</span><span id="progressText">0 / 166</span></div>
+      <div class="meter" aria-hidden="true"><span id="progressFill"></span></div>
+    </div>
+  </aside>
+  <main id="content" tabindex="-1" class="main-area"></main>
+</div>
+
+<dialog id="board" class="board" aria-labelledby="boardTitle">
+  <div class="dialog-head"><h2 id="boardTitle">Lousa digital</h2><button class="soft" id="boardClose" type="button">Voltar à aula</button></div>
+  <p id="boardContext" class="board-context" hidden></p>
+  <div class="row board-toolbar" aria-label="Ferramentas da lousa">
+    <button class="soft" id="pen" aria-pressed="true" type="button">✎ Caneta</button>
+    <div id="palette" class="palette" role="group" aria-label="Cor da caneta"></div>
+    <button class="soft" id="eraser" aria-pressed="false" type="button">Borracha</button>
+    <button class="soft" id="undo" type="button">Desfazer</button>
+    <button class="soft" id="clear" type="button">Limpar</button>
+  </div>
+  <div class="canvas-wrap"><canvas id="canvas" aria-label="Área de desenho. Use o mouse, a caneta ou o dedo."></canvas></div>
+</dialog>
+
+<dialog id="timer" class="timer" aria-labelledby="timerTitle">
+  <div class="dialog-head"><h2 id="timerTitle">Cronômetro</h2><button class="soft" id="timerClose" type="button">Fechar</button></div>
+  <div class="timer-body">
+    <output class="timer-face" id="timerFace" aria-live="off">01:00</output>
+    <div class="row"><button class="primary" id="timerRun" type="button">Iniciar</button><button class="soft" id="timerReset" type="button">Reiniciar</button></div>
+    <div class="timer-settings">
+      <label for="duration">Tempo</label>
+      <select id="duration"><option value="30">30 segundos</option><option value="60" selected>1 minuto</option><option value="90">1 minuto e 30</option><option value="120">2 minutos</option><option value="180">3 minutos</option><option value="300">5 minutos</option></select>
+      <label><input id="timerSound" type="checkbox" checked> Som ao terminar</label>
+    </div>
+    <p>Use se quiser. Você pode continuar a atividade quando o tempo acabar.</p>
+    <p id="timerMsg" class="timer-msg" aria-live="polite"></p>
+  </div>
+</dialog>
+<div id="timerAlert" class="sr" role="status"></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const modules = {
+  add: {name:'Adição', short:'Juntar quantidades', sym:'+', tile:'#e9f7c7', ink:'#3e5419', line:'Adição é juntar quantidades.', recap:'Conte o primeiro grupo. Depois, junte o outro. O sinal + significa mais.', examples:[[3,2],[6,4]],
+    questions:[
+      [2,1,'Você tem 2 lápis e ganha mais 1. Com quantos lápis fica?'],
+      [4,2,'Há 4 bolas numa caixa. Você coloca mais 2. Quantas bolas ficam na caixa?'],
+      [5,3,'Rafa tem 5 figurinhas. Ganha mais 3. Com quantas fica?'],
+      [7,2,'Há 7 livros na mesa. Ana traz mais 2. Quantos livros há agora?'],
+      [6,4,'Há 6 peças roxas e 4 verdes. Quantas peças há ao todo?'],
+      [8,5,'Bia colocou 8 frutas numa cesta e depois colocou mais 5. Quantas frutas há na cesta?']]},
+  sub: {name:'Subtração', short:'Tirar e ver quanto sobra', sym:'−', tile:'#fbe2f0', ink:'#85285f', line:'Subtração pode mostrar quanto sobra.', recap:'Comece com a quantidade toda. Tire algumas peças e conte as que ficaram. O sinal − significa menos.', examples:[[5,2],[8,3]],
+    questions:[
+      [3,1,'Há 3 frutas no prato. Você come 1. Quantas ficam?'],
+      [5,2,'Lia tem 5 adesivos e dá 2 a uma amiga. Com quantos fica?'],
+      [6,4,'Havia 6 pessoas no ponto. Quatro entraram no ônibus. Quantas ficaram no ponto?'],
+      [8,3,'Um pacote tinha 8 bolachas. Davi comeu 3. Quantas sobraram?'],
+      [7,7,'Havia 7 copos na mesa. Você guardou os 7. Quantos copos ficaram na mesa?'],
+      [13,5,'Há 13 livros na estante. Cinco são emprestados. Quantos ficam?']]},
+  mul: {name:'Multiplicação', short:'Repetir grupos iguais', sym:'×', tile:'#e9e1ff', ink:'#563198', line:'Multiplicação pode juntar grupos iguais.', recap:'Leia 3 × 2 como 3 grupos de 2. É a mesma quantidade que 2 + 2 + 2.', examples:[[3,2],[4,3]],
+    questions:[
+      [2,2,'Há 2 pratos com 2 bolachas em cada um. Quantas bolachas há ao todo?'],
+      [3,2,'Três crianças ganham 2 lápis cada. Quantos lápis elas ganham ao todo?'],
+      [2,4,'Há 2 carrinhos com 4 rodas em cada um. Quantas rodas há ao todo?'],
+      [4,3,'Há 4 sacolas com 3 laranjas em cada uma. Quantas laranjas há?'],
+      [5,2,'Cinco mesas têm 2 cadeiras cada. Quantas cadeiras há ao todo?'],
+      [4,4,'Uma sala tem 4 fileiras de 4 carteiras. Quantas carteiras há?']]},
+  div: {name:'Divisão', short:'Repartir por igual', sym:'÷', tile:'#d9f4f8', ink:'#1b5b74', line:'Divisão pode repartir em partes iguais.', recap:'Distribua uma peça para cada grupo por vez. No final, veja quantas peças ficaram em cada grupo. O sinal ÷ indica divisão.', examples:[[6,2],[12,3]],
+    questions:[
+      [4,2,'Reparta 4 lápis igualmente entre 2 pessoas. Quantos lápis cada uma recebe?'],
+      [6,3,'Reparta 6 figurinhas igualmente entre 3 crianças. Quantas cada uma recebe?'],
+      [8,2,'Reparta 8 bolachas igualmente em 2 pratos. Quantas ficam em cada prato?'],
+      [9,3,'Reparta 9 flores igualmente em 3 vasos. Quantas ficam em cada vaso?'],
+      [12,4,'Reparta 12 cartas igualmente entre 4 pessoas. Quantas cartas cada pessoa recebe?'],
+      [15,3,'Reparta 15 morangos igualmente em 3 potes. Quantos ficam em cada pote?']]},
+  mix: {name:'Revisão', short:'Misturar as quatro operações', sym:'✦', tile:'#fbeecf', ink:'#77511b', line:'Leia a situação e escolha a operação.',
+    questions:[
+      [3,4,'Você tem 3 moedas e ganha mais 4. Com quantas fica?','add'],
+      [9,2,'Há 9 peças num jogo. Duas foram guardadas. Quantas ficam fora da caixa?','sub'],
+      [3,4,'Há 3 vasos com 4 flores em cada um. Quantas flores há ao todo?','mul'],
+      [12,2,'Divida 12 lápis igualmente entre 2 colegas. Quantos cada um recebe?','div'],
+      [8,7,'Rafa juntou 8 figurinhas na segunda-feira e 7 na terça-feira. Quantas juntou ao todo?','add'],
+      [16,4,'Reparta 16 livros igualmente em 4 prateleiras. Quantos livros ficam em cada uma?','div']]}
+};
+// Keep the six original exercises identifiable after changing their order.
+const originalPositions = {
+  add:[2,6,11,12,15,19],
+  sub:[2,6,11,13,15,18],
+  mul:[3,5,11,15,13,19],
+  div:[2,4,8,12,15,19]
+};
+const exerciseBanks = {
+  add:[
+    [1,1,'Você tem um lápis e ganha mais um. Quantos lápis tem agora?'],
+    [1,2,'Junte 1 peça roxa e 2 verdes. Quantas peças ficam juntas?'],
+    [0], [2,2], [3,1], [3,2], [1], [4,1], [3,3], [4,0,'Você tem 4 peças. Nenhuma peça nova foi juntada. Quantas tem agora?'],
+    [4,3], [2], [3], [5,4], [5,5], [4], [8,2,'Você já contou até 8. Conte mais 2 para saber o total.'], [7,4], [9,3], [5],
+    [9,5,'Você tem 9 adesivos e ganha mais 5. Quantos adesivos tem ao todo?'],
+    [6,8,'Uma caixa tem 6 pincéis e outra tem 8. Quantos pincéis há nas duas caixas?'],
+    [10,4,'Há 10 garrafas na mesa. Chegam mais 4. Quantas garrafas há na mesa agora?'],
+    [11,5,'Um grupo organizou 11 livros. Outro grupo organizou 5. Quantos livros eles organizaram ao todo?'],
+    [8,9,'Na segunda-feira foram entregues 8 desenhos. Na terça-feira foram entregues 9. Quantos desenhos foram entregues nesses dois dias?'],
+    [12,6,'Você guardou 12 cartas em uma caixa e 6 em outra. Quantas cartas guardou ao todo?'],
+    [13,5,'Uma turma fez 13 cartazes pela manhã e 5 à tarde. Quantos cartazes fez ao todo?'],
+    [12,7,'Foram vendidas 12 entradas no primeiro horário e 7 no segundo. Quantas entradas foram vendidas?'],
+    [14,6,'Há 14 cadernos em uma prateleira. Uma pessoa coloca mais 6. Quantos cadernos ficam ali?'],
+    [15,8,'Uma equipe marcou 15 pontos na primeira rodada e 8 na segunda. Quantos pontos a equipe marcou nas duas rodadas?']
+  ],
+  sub:[
+    [2,1,'Você tem 2 fichas. Tire 1 e conte as fichas que ficaram.'],
+    [3,2,'Comece com 3 peças. Tire 2. Quantas sobram?'],
+    [0], [4,1], [4,2], [5,1], [1], [5,4], [6,1], [4,0,'Havia 4 envelopes. Nenhum foi retirado. Quantos ficaram?'],
+    [6,2], [2], [7,2], [3], [9,4], [4], [10,2], [10,7], [5], [15,6],
+    [12,4,'A turma tinha 12 bolas. Emprestou 4. Com quantas bolas ficou?'],
+    [13,3,'Havia 13 pratos sobre a mesa. Três foram guardados. Quantos pratos ficaram sobre a mesa?'],
+    [14,5,'Você tinha 14 figurinhas e entregou 5 a um amigo. Com quantas ficou?'],
+    [16,6,'Um ônibus saiu com 16 passageiros. Seis desceram. Quantos ficaram no ônibus?'],
+    [15,8,'Um pacote tinha 15 bolachas. Foram comidas 8. Quantas bolachas sobraram?'],
+    [18,9,'Havia 18 livros. A turma já guardou 9. Quantos livros faltam guardar?'],
+    [17,5,'Um tabuleiro tinha 17 peças. Foram retiradas 5. Quantas ficaram no tabuleiro?'],
+    [20,4,'Uma equipe tinha 20 fichas e usou 4. Quantas fichas ainda tem?'],
+    [20,11,'Uma banca tinha 20 revistas. Vendeu 11. Quantas revistas restaram?'],
+    [22,9,'Uma caixa tinha 22 lápis. Nove foram distribuídos. Quantos lápis ainda estão na caixa?']
+  ],
+  mul:[
+    [1,2,'Monte 1 grupo com 2 peças. Quantas peças você usou?'],
+    [2,1,'Monte 2 grupos com 1 peça em cada. Quantas peças usou ao todo?'],
+    [2,3,'Veja 3 peças em um grupo e mais 3 no outro. Quantas há ao todo?'],
+    [0], [3,1], [1], [2,5,'Pense em 5 + 5. Quanto dá?'], [3,3], [4,1], [3,0,'Há 3 caixas vazias. Quantas peças elas têm ao todo?'],
+    [4,2], [2], [3,4], [4], [2,6], [3], [3,5], [2,7], [5,3], [5],
+    [3,6,'Há 3 envelopes com 6 cartas em cada. Quantas cartas há ao todo?'],
+    [4,5,'Há 4 fileiras com 5 cadeiras em cada. Quantas cadeiras há ao todo?'],
+    [2,9,'Dois jogadores receberam 9 fichas cada um. Quantas fichas receberam juntos?'],
+    [4,6,'Há 4 bandejas com 6 pães em cada. Quantos pães há nas bandejas?'],
+    [3,7,'Há 3 pacotes de 7 lápis. Quantos lápis há nos pacotes?'],
+    [5,4,'Cinco mesas têm 4 copos cada. Quantos copos foram colocados nas mesas?'],
+    [2,10,'Há 2 caixas de 10 canetas. Quantas canetas há nas duas caixas?'],
+    [5,5,'Cinco equipes ganharam 5 fichas cada uma. Quantas fichas foram entregues?'],
+    [3,8,'Uma escola separou 8 livros para cada uma de 3 turmas. Quantos livros separou?'],
+    [5,6,'Uma pessoa montou 5 saquinhos com 6 balas em cada. Quantas balas usou?']
+  ],
+  div:[
+    [2,2,'Dê a mesma quantidade de peças a 2 pessoas. Você tem 2 peças. Quantas cada pessoa recebe?'],
+    [3,3,'Reparta 3 peças por igual entre 3 pessoas. Quantas cada uma recebe?'],
+    [0], [4,4], [1], [6,2], [5,5], [8,4], [2], [0,2,'Há 2 pratos e zero bolachas. Quantas bolachas ficam em cada prato?'],
+    [10,2], [10,5], [3], [12,2], [12,3], [4], [14,2], [15,5], [16,4], [5],
+    [16,2,'Duas pessoas dividem 16 cartas igualmente. Quantas cartas cada uma recebe?'],
+    [18,3,'Distribua 18 bolas igualmente entre 3 caixas. Quantas bolas ficam em cada caixa?'],
+    [20,4,'Quatro mesas vão receber a mesma quantidade de copos. Há 20 copos. Quantos vão para cada mesa?'],
+    [18,2,'Divida 18 peças por igual entre 2 sacolas. Quantas peças vão para cada sacola?'],
+    [20,5,'Há 20 fichas para 5 equipes. Cada equipe recebe a mesma quantidade. Quantas fichas recebe cada uma?'],
+    [21,3,'Reparta 21 adesivos igualmente entre 3 pessoas. Quantos adesivos cada pessoa recebe?'],
+    [24,4,'Coloque 24 lápis igualmente em 4 potes. Quantos lápis ficam em cada pote?'],
+    [24,3,'A turma repartiu 24 livros igualmente entre 3 grupos. Quantos livros cada grupo recebeu?'],
+    [25,5,'Cinco amigos repartiram 25 figurinhas igualmente. Quantas figurinhas ficaram com cada amigo?'],
+    [30,5,'Distribua 30 laranjas igualmente em 5 cestas. Quantas laranjas vão para cada cesta?']
+  ]
+};
+for (const [key, bank] of Object.entries(exerciseBanks)) {
+  const originals = modules[key].questions;
+  modules[key].questions = bank.map(entry => entry.length===1 ? originals[entry[0]] : entry);
+}
+const blockSize = 10;
+const stages = [
+  {title:'Primeiros passos', directions:{
+    add:'Conte o que já tem. Junte mais e conte o total.',
+    sub:'Conte o que já tem. Tire a quantidade pedida e conte o que ficou.',
+    mul:'Veja quantos grupos há e quantas peças ficam em cada grupo.',
+    div:'Dê uma peça a cada grupo por vez. Todos os grupos recebem a mesma quantidade.'
+  }},
+  {title:'Mais prática', directions:{
+    add:'Comece pelo número maior e conte para a frente a quantidade que falta juntar.',
+    sub:'Comece pela quantidade inicial. Você pode contar para trás ou riscar as peças que saíram.',
+    mul:'Some a mesma quantidade uma vez para cada grupo.',
+    div:'Para conferir, multiplique a quantidade de grupos pelo número de peças em cada um.'
+  }},
+  {title:'No dia a dia', directions:{
+    add:'Procure as quantidades que serão juntadas.',
+    sub:'Descubra a quantidade inicial e quanto foi retirado.',
+    mul:'Encontre os grupos e veja quantos itens há em cada um.',
+    div:'Descubra o total a repartir e quantos grupos vão receber.'
+  }}
+];
+
+const orders = ['Unidade','Dezena','Centena','Unidade de milhar','Dezena de milhar','Centena de milhar'];
+const initials = ['U','D','C','UM','DM','CM'];
+const pluralOrders = ['unidades','dezenas','centenas','unidades de milhar','dezenas de milhar','centenas de milhar'];
+const sampleReadings = {105:'cento e cinco',3040:'três mil e quarenta',305018:'trezentos e cinco mil e dezoito'};
+const numberQuestions = [
+  ['count',3],['count',7],['count',9],['compose',10],['compose',12],
+  ['compose',24],['digit',36,0],['digit',58,1],['value',47,1],['read',90,'noventa'],
+  ['compose',100],['compose',125],['digit',274,2],['digit',306,1],['value',581,2],
+  ['compose',502],['read',603,'seiscentos e três'],['compose',1000],['digit',2046,3],['read',3040,'três mil e quarenta'],
+  ['compose',10000],['digit',18526,4],['read',23104,'vinte e três mil cento e quatro'],['value',45072,4],['compose',100000],
+  ['digit',324601,5],['value',507032,5],['read',206005,'duzentos e seis mil e cinco'],
+  ['words',125000,'cento e vinte e cinco mil'],['words',300405,'trezentos mil quatrocentos e cinco'],
+  ['line',2,1],['line',7,1],['line-gap',4,1],['line-gap',8,1],['line',20,10],
+  ['line-gap',40,10],['line',300,100],['line-gap',3000,1000],['line',40000,10000],['line-gap',400000,100000]
+];
+modules.num = {name:'Números',short:'Contar, ler e escrever',sym:'123',tile:'#e5e9ff',ink:'#414498',questions:numberQuestions};
+const numberStages = ['Unidades e dezenas','Centenas e milhares','Números maiores','Reta numérica'];
+const formatter = new Intl.NumberFormat('pt-BR');
+const displayNum = n => formatter.format(n);
+const digitAt = (n,i) => Math.floor(n/10**i)%10;
+const orderLabel = i => orders[i].toLowerCase();
+let exchangeOrder = 0;
+let exchangeCount = 0;
+let exchanged = false;
+let numberBuilder = [0,0,0,0,0,0];
+let numberDraft = '';
+const chipsMarked = new Set();
+
+const lineSteps = [1,10,100,1000,10000,100000];
+const lineOptions = ['De 1 em 1','De 10 em 10','De 100 em 100','De 1.000 em 1.000','De 10.000 em 10.000','De 100.000 em 100.000'];
+let lineScale = 0;
+let linePosition = 0;
+let chosenTick = null;
+let jumpHelpOpen = false;
+let jumpsMade = 0;
+
+function resetLineExercise() {
+  chosenTick = null;
+  jumpHelpOpen = false;
+  jumpsMade = 0;
+}
+
+function numericLine(points,{selected=null,origin=null,action='',missing=null}={}) {
+  return '<div class="numeric-line' + (points.length>7?' compact':'') + '" role="group" aria-label="Reta numérica" style="--points:'+points.length+'">' +
+    points.map(n=>{
+      const current = n===selected;
+      const crossed = origin!==null && n>=Math.min(origin,selected) && n<=Math.max(origin,selected);
+      const cls = 'line-tick' + (current?' current':'') + (n===origin?' origin':'') + (crossed?' crossed':'');
+      const shown = n===missing ? '?' : displayNum(n);
+      return action ? '<button type="button" class="'+cls+'" data-line-'+action+'="'+n+'" aria-pressed="'+current+'">'+shown+'</button>' :
+        '<span class="'+cls+'"'+(current?' aria-current="location"':'')+'>'+shown+'</span>';
+    }).join('')+'</div>';
+}
+
+function linePoints(step) {
+  return Array.from({length:step===1?11:6},(_,i)=>i*step);
+}
+
+function lineLesson() {
+  lessonContext = 'Reta numérica · '+lineOptions[lineScale];
+  return '<section class="panel algorithm"><h2>Reta numérica</h2><p class="promise">Comece no zero. Os números crescem para a direita e diminuem para a esquerda. Os espaços são iguais quando cada passo vale a mesma quantidade.</p>' +
+    '<div class="row line-settings"><label for="lineScale">Quanto vale cada passo?</label><select id="lineScale">' +
+    lineOptions.map((name,i)=>'<option value="'+i+'"'+(i===lineScale?' selected':'')+'>'+name+'</option>').join('')+'</select></div>' +
+    '<div id="lineExplorer">'+explorerLine()+'</div><button type="button" class="primary" data-action="line-practice">Praticar na reta →</button></section>';
+}
+
+function explorerLine() {
+  const step = lineSteps[lineScale];
+  const points = linePoints(step);
+  const past = linePosition>0 ? ' À esquerda: '+displayNum(linePosition-step)+'.' : '';
+  const ahead = linePosition<points.at(-1) ? ' À direita: '+displayNum(linePosition+step)+'.' : '';
+  return numericLine(points,{selected:linePosition,action:'move'}) +
+    '<p class="line-position" role="status"><strong>Você está no '+displayNum(linePosition)+'.</strong>'+past+ahead+'</p>' +
+    '<div class="row line-move"><button type="button" class="soft" data-action="line-left"'+(!past?' disabled':'')+'>← Um passo</button>'+
+    '<button type="button" class="soft" data-action="line-right"'+(!ahead?' disabled':'')+'>Um passo →</button></div>';
+}
+
+function jumpLine(p,count) {
+  const direction = p.key==='add'?1:-1;
+  const now = p.a+direction*count;
+  const from = now<=10?0:Math.ceil((now-10)/5)*5;
+  const points = Array.from({length:11},(_,i)=>from+i);
+  const sequence = Array.from({length:count+1},(_,i)=>p.a+direction*i).join(' → ');
+  return '<h3>'+p.expr+' na reta</h3><p>Comece no '+p.a+'. Faça '+p.b+' '+(p.b===1?'salto':'saltos')+
+    ' de 1 para a '+(direction===1?'direita':'esquerda')+'.</p>'+
+    numericLine(points,{selected:now,origin:p.a})+
+    '<p class="line-position" role="status">'+(count===p.b?'Você chegou ao '+now+'.':count+' de '+p.b+' saltos. Agora você está no '+now+'.')+'</p>'+
+    '<p class="line-path">Caminho: '+sequence+'</p><div class="row line-move">'+
+    '<button type="button" class="primary" data-action="line-jump"'+(count>=p.b?' disabled':'')+'>'+(direction===1?'Saltar +1 →':'← Saltar −1')+'</button>'+
+    '<button type="button" class="soft" data-action="line-restart"'+(!count?' disabled':'')+'>Voltar ao início</button></div>';
+}
+
+function lineNumberTask(type,n,step) {
+  const locate = type==='line';
+  const points = linePoints(step);
+  const canChoose = locate && locationState.feedback!=='right';
+  const selected = canChoose?chosenTick:locationState.feedback==='right'?n:null;
+  return {prompt:locate?'Onde está o número '+displayNum(n)+' na reta?':'Que número está no lugar do ponto de interrogação?',
+    answer:n, visual:numericLine(points,{selected,action:canChoose?'choose':'',missing:!locate && locationState.feedback!=='right'?n:null}),
+    hint:'A reta começa em 0 e cada intervalo vale '+displayNum(step)+'. Conte os intervalos para a direita.'};
+}
+
+function lineControls(button) {
+  const {action,lineMove,lineChoose} = button.dataset;
+  if (lineChoose!==undefined) {
+    chosenTick = Number(lineChoose);
+    $('numberAnswer').value = displayNum(chosenTick);
+    for (const tick of $('content').querySelectorAll('[data-line-choose]')) {
+      const active = Number(tick.dataset.lineChoose)===chosenTick;
+      tick.classList.toggle('current',active);
+      tick.setAttribute('aria-pressed',String(active));
+    }
+    return true;
+  }
+  if (lineMove!==undefined || action==='line-left' || action==='line-right') {
+    const step = lineSteps[lineScale];
+    linePosition = lineMove!==undefined?Number(lineMove):linePosition+(action==='line-right'?step:-step);
+    $('lineExplorer').innerHTML = explorerLine();
+    const selector = '[data-line-move="'+linePosition+'"]';
+    $('lineExplorer').querySelector(selector)?.focus({preventScroll:true});
+    return true;
+  }
+  if (action==='line-practice') {
+    locationState.mode = 'practice';
+    selectQuestion(firstPending('num',3*blockSize));
+    return true;
+  }
+  if (action==='line-help') {
+    const area = $('lineHelp');
+    jumpHelpOpen = !jumpHelpOpen;
+    area.hidden = !jumpHelpOpen;
+    button.setAttribute('aria-expanded',String(jumpHelpOpen));
+    button.textContent = jumpHelpOpen?'Ocultar reta':'Ajuda com a reta';
+    if (jumpHelpOpen) {
+      area.innerHTML = jumpLine(currentProblem(),jumpsMade);
+      area.scrollIntoView({block:'nearest'});
+    }
+    return true;
+  }
+  if (action==='line-jump' || action==='line-restart') {
+    const p = currentProblem();
+    jumpsMade = action==='line-restart'?0:Math.min(p.b,jumpsMade+1);
+    $('lineHelp').innerHTML = jumpLine(p,jumpsMade);
+    const next = jumpsMade<p.b?'line-jump':'line-restart';
+    $('lineHelp').querySelector('[data-action="'+next+'"]')?.focus({preventScroll:true});
+    return true;
+  }
+  return false;
+}
+
+function numberColumns(n,options={}) {
+  const {active=-1,build=false,hide=false} = options;
+  return '<div class="number-columns" aria-label="Quadro de valor posicional">' +
+    orders.map((name,i) => {
+      const digit = digitAt(n,i);
+      const blank = hide || (!build && !digit && n<10**i && i!==0 && i!==active);
+      return '<div class="number-column'+(active===i?' active':'')+'"><span class="column-name"><b>'+initials[i]+'</b><span>'+name+'</span></span>' +
+        (build ? '<button class="soft" type="button" data-build="'+i+'" data-delta="1" aria-label="Adicionar 1 na coluna '+name+'"'+(digit===9?' disabled':'')+'>+</button>' : '') +
+        '<strong class="column-digit">'+(blank?'·':digit)+'</strong>' +
+        (build ? '<button class="soft" type="button" data-build="'+i+'" data-delta="-1" aria-label="Retirar 1 na coluna '+name+'"'+(digit===0?' disabled':'')+'>−</button>' : '') + '</div>';
+    }).reverse().join('')+'</div>';
+}
+function breakdown(n) {
+  const values = orders.map((_,i)=>digitAt(n,i)*10**i).reverse().filter(Boolean);
+  return values.map(displayNum).join(' + ') || '0';
+}
+function groupingLesson() {
+  const i = exchangeOrder;
+  const rule = '10 '+pluralOrders[i]+' = 1 '+orderLabel(i+1);
+  lessonContext = rule;
+  const slotButtons = orders.slice(0,-1).map((name,j)=>
+    '<button class="soft" data-order="'+j+'" aria-label="'+name+' para '+orders[j+1]+'" aria-pressed="'+(i===j)+'">'+initials[j]+' → '+initials[j+1]+'</button>').join('');
+  const pieces = Array.from({length:exchangeCount},(_,j)=>'<span class="number-chip">'+(j+1)+'</span>').join('');
+  const focusLabel = exchanged ? 'Troca feita!' : exchangeCount===10 ? 'Você juntou 10. Agora faça a troca.' : 'Você juntou '+exchangeCount+' de 10.';
+  return '<section class="panel algorithm number-lesson"><span class="kicker">Aprender com peças</span><h2>Troque 10 por 1</h2>' +
+    '<p class="promise">Em cada coluna, 10 peças podem ser trocadas por 1 peça da coluna à esquerda. A quantidade continua a mesma.</p>' +
+    '<div class="row order-tabs" aria-label="Escolher a troca">'+slotButtons+'</div>' +
+    '<div class="exchange-grid"><div class="exchange-box"><b>'+orders[i]+' · cada peça vale '+displayNum(10**i)+'</b><div class="number-chips">'+(exchanged?'':pieces)+'</div></div>' +
+    '<div class="exchange-box"><b>'+orders[i+1]+' · cada peça vale '+displayNum(10**(i+1))+'</b><div class="number-chips">'+(exchanged?'<span class="number-chip swapped">1</span>':'')+'</div></div></div>'+
+    '<p class="visual-message" role="status">'+focusLabel+'</p><div class="formula exchange-rule">'+rule+'</div>'+
+    '<div class="row"><button class="primary" data-action="num-add"'+(exchanged || exchangeCount===10?' disabled':'')+'>Pôr 1 peça</button>'+
+    '<button class="soft" data-action="num-swap"'+(exchanged || exchangeCount!==10?' disabled':'')+'>Trocar as 10 peças</button>'+
+    '<button class="soft" data-action="num-reset">Recomeçar troca</button>'+
+    (exchanged && i<4?'<button class="soft" data-order="'+(i+1)+'">Próxima troca →</button>':'')+
+    '<button class="soft" data-action="build">Montar um número →</button></div></section>';
+}
+function buildLesson() {
+  const n = numberBuilder.reduce((value,digit,i)=>value+digit*10**i,0);
+  lessonContext = displayNum(n)+' = '+breakdown(n);
+  return '<section class="panel algorithm number-lesson"><span class="kicker">Valor posicional</span><h2>Monte um número</h2>'+
+    '<p class="promise">Use + e − em cada coluna. Veja como o valor de um algarismo muda quando ele ocupa outra posição.</p>'+
+    numberColumns(n,{build:true})+
+    '<div class="number-result" role="status"><div class="formula">'+displayNum(n)+'</div><p>Decomposição: '+breakdown(n)+'</p>'+(sampleReadings[n] ? '<p>Por extenso: '+sampleReadings[n]+'</p>' : '')+'</div>'+
+    '<p class="stage-note">O zero marca uma coluna sem unidades daquela ordem. Em 105, ele indica que há 0 dezenas.</p>'+
+    '<div class="row"><button class="soft" data-load-number="105">Montar 105</button><button class="soft" data-load-number="3040">Montar 3.040</button>'+
+    '<button class="soft" data-load-number="305018">Montar 305.018</button><button class="soft" data-load-number="0">Zerar quadro</button>'+
+    '<button class="primary" data-action="practice">Ir para os exercícios →</button></div></section>';
+}
+function numberTask() {
+  const [type,n,extra] = numberQuestions[locationState.index];
+  if (type==='line' || type==='line-gap') return lineNumberTask(type,n,extra);
+  if (type==='count') return {prompt:'Quantas peças você vê?',answer:n,
+    visual:'<div class="number-chips count-chips" aria-label="Peças para contar">'+Array.from({length:n},(_,i)=>'<button type="button" class="number-chip" data-count-chip="'+(i+1)+'" aria-label="Marcar peça '+(i+1)+'" aria-pressed="' + chipsMarked.has(i+1) + '">' + (chipsMarked.has(i+1) ? i+1 : '●') + '</button>').join('')+'</div>',
+    hint:'Toque em cada peça, da esquerda para a direita, enquanto conta em voz alta.'};
+  if (type==='compose') return {prompt:'Escreva o número formado pelas quantidades do quadro.',answer:n,visual:numberColumns(n),
+    hint:'Leia as colunas da esquerda para a direita, começando pela primeira com algarismo. Escreva 0 para as ordens vazias depois dela.'};
+  if (type==='digit') return {prompt:'Qual algarismo ocupa a coluna de '+orderLabel(extra)+' em '+displayNum(n)+'?',answer:digitAt(n,extra),
+    hint:numberColumns(n,{active:extra})};
+  if (type==='value') return {prompt:'Quanto vale o algarismo '+digitAt(n,extra)+' na coluna de '+orderLabel(extra)+' em '+displayNum(n)+'?',answer:digitAt(n,extra)*10**extra,
+    hint:'O valor de uma '+orderLabel(extra)+' é '+displayNum(10**extra)+'. Observe quantas há nessa coluna.'+numberColumns(n,{active:extra})};
+  if (type==='read') return {prompt:'Escreva com algarismos o número “'+extra+'”.',answer:n,
+    hint:(n<1000?'Pense em quantas centenas, dezenas e unidades aparecem no nome do número.':'Separe a parte dos milhares e a parte final. Pense nas colunas que precisam de zero.')+numberColumns(0,{hide:true})};
+  return {prompt:'Escreva por extenso o número '+displayNum(n)+'.',answer:extra,
+    hint:'Leia primeiro o grupo à esquerda do ponto e diga “mil”. Depois leia os três últimos algarismos.'+numberColumns(n)};
+}
+function numberPractice() {
+  const {index,finished,feedback,help} = locationState;
+  if (finished) return practice();
+  const task = numberTask();
+  lessonContext = task.prompt;
+  const stage = Math.floor(index/blockSize);
+  const start = stage*blockSize;
+  const stageButtons = numberStages.map((name,i)=>'<button class="stage-button" data-stage="'+i+'"'+(i===stage?' aria-current="step"':'')+
+    '>'+name+'<small>'+scoreFor('num',i*blockSize,(i+1)*blockSize)+' de 10 concluídos</small></button>').join('');
+  const numbers = numberQuestions.slice(start,start+blockSize).map((_,i)=>{
+    const k = start+i, done = completed.has(exerciseId('num',k));
+    return '<button data-index="'+k+'" aria-label="Atividade '+(k+1)+(done?', concluída':'')+'"'+(k===index?' aria-current="step"':'')+(done?' class="done"':'')+'>'+(k+1)+'</button>';
+  }).join('');
+  const words = typeof task.answer==='string';
+  const right = feedback==='right';
+  const reply = right ? 'Você acertou! '+(words?task.answer:displayNum(task.answer))+'.' : feedback==='wrong' ?
+    'Tente de novo. A dica pode ajudar.' : feedback==='invalid' ? (words?'Escreva o número por extenso.':'Digite o número com algarismos.') : '';
+  return '<section class="panel activity number-lesson"><nav class="stage-nav" aria-label="Blocos de numeração">'+stageButtons+'</nav>'+
+    '<div class="exercise-bar"><span class="kicker">Atividade '+(index+1)+' de '+numberQuestions.length+'</span><div class="exercise-index" aria-label="Escolher atividade">'+numbers+'</div></div>'+
+    '<h2>'+task.prompt+'</h2>'+(task.visual||'')+
+    '<form class="practice-entry" id="numberForm" novalidate><label for="numberAnswer">Sua resposta</label><div class="row">'+
+    '<input id="numberAnswer" type="text" class="'+(words?'words-entry':'')+'" inputmode="'+(words?'text':'numeric')+'" maxlength="'+(words?100:12)+'" autocomplete="off"'+(right?' readonly':'')+'>'+
+    '<button type="submit" class="primary"'+(right?' disabled':'')+'>Conferir</button></div></form>'+
+    '<p id="feedback" class="feedback '+feedback+'" role="status" tabindex="-1">'+reply+'</p>'+
+    '<div class="row"><button class="soft" data-action="num-hint" aria-controls="numberHint" aria-expanded="'+help+'">'+(help?'Ocultar dica':'Ver dica')+'</button>'+
+    '<button class="'+(right?'primary':'soft')+'" data-action="next">'+(index+1===numberQuestions.length?'Ver progresso':right?'Próxima atividade →':'Pular por enquanto')+'</button></div>'+
+    '<div class="number-hint" id="numberHint"'+(help?'':' hidden')+'>'+task.hint+'</div></section>';
+}
+function checkNumber(value) {
+  if (locationState.feedback==='right') return;
+  numberDraft = value.trim();
+  const {answer} = numberTask();
+  const words = typeof answer==='string';
+  const clean = str => str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ').replace(/\.$/,'')
+    .replace(/\b(?:catorze)\b/g,'quatorze').replace(/\bmil e /g,'mil ');
+  const valid = words ? /[a-z]/i.test(clean(numberDraft)) : /^(?:\d{1,6}|\d{1,3}\.\d{3})$/.test(numberDraft);
+  const matches = valid && (words ? clean(numberDraft)===clean(answer) : Number(numberDraft.replace('.',''))===answer);
+  locationState.feedback = matches?'right':valid?'wrong':'invalid';
+  if (matches) {
+    completed.add(exerciseId('num',locationState.index));
+    persist();
+  }
+  render();
+  if (matches) $('feedback').focus({preventScroll:true});
+  else { $('numberAnswer').focus({preventScroll:true}); $('numberAnswer').select(); }
+}
+
+function onNumberClick(button) {
+  const {order,build,delta,loadNumber,countChip,action} = button.dataset;
+  let focusSelector;
+  if (order!==undefined) {
+    exchangeOrder = Number(order);
+    exchangeCount = 0;
+    exchanged = false;
+    focusSelector = '.order-tabs [data-order="'+order+'"]';
+  } else if (action==='num-add') {
+    exchangeCount++;
+    focusSelector = exchangeCount===10?'[data-action="num-swap"]':'[data-action="num-add"]';
+  } else if (action==='num-swap') {
+    exchanged = true;
+    focusSelector = '[data-action="num-reset"]';
+  } else if (action==='num-reset') {
+    exchangeCount = 0;
+    exchanged = false;
+    focusSelector = '[data-action="num-add"]';
+  } else if (build!==undefined) {
+    const index = Number(build);
+    numberBuilder[index] = Math.max(0,Math.min(9,numberBuilder[index]+Number(delta)));
+    const nextDelta = numberBuilder[index]===9 ? -1 : numberBuilder[index]===0 ? 1 : delta;
+    focusSelector = '[data-build="'+build+'"][data-delta="'+nextDelta+'"]';
+  } else if (loadNumber!==undefined) {
+    numberBuilder = orders.map((_,i)=>digitAt(Number(loadNumber),i));
+    focusSelector = '[data-load-number="'+loadNumber+'"]';
+  } else if (countChip!==undefined) {
+    const k = Number(countChip);
+    const marked = !chipsMarked.has(k);
+    if (marked) chipsMarked.add(k);
+    else chipsMarked.delete(k);
+    button.setAttribute('aria-pressed',String(marked));
+    button.textContent = marked ? k : '●';
+    return true;
+  } else if (action==='num-hint') {
+    locationState.help = !locationState.help;
+    $('numberHint').hidden = !locationState.help;
+    button.setAttribute('aria-expanded',String(locationState.help));
+    button.textContent = locationState.help ? 'Ocultar dica' : 'Ver dica';
+    return true;
+  } else return false;
+  render();
+  $('content').querySelector(focusSelector)?.focus({preventScroll:true});
+  return true;
+}
+const moduleKeys = ['num',...Object.keys(modules).filter(key=>key!=='num')];
+const total = moduleKeys.reduce((sum,key) => sum + modules[key].questions.length,0);
+const storageKey = 'athena-operacoes-basicas-v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch {}
+const exerciseId = (key,index) => key + ':' + index;
+const validExercises = new Set(moduleKeys.flatMap(key => modules[key].questions.map((_,i) => exerciseId(key,i))));
+function restoreExerciseId(id) {
+  if (typeof id !== 'string' || id.includes(':')) return id;
+  const match = /^(add|sub|mul|div|mix)([0-5])$/.exec(id);
+  if (!match) return id;
+  const [,key,index] = match;
+  return exerciseId(key,key==='mix' ? Number(index) : originalPositions[key][Number(index)]);
+}
+const completed = new Set(Array.isArray(saved.completed) ? saved.completed.map(restoreExerciseId).filter(id=>validExercises.has(id)) : []);
+function scoreFor(key,start=0,end=modules[key].questions.length) {
+  return modules[key].questions.slice(start,end).filter((_,i)=>completed.has(exerciseId(key,start+i))).length;
+}
+function firstPending(key,start=0,end=modules[key].questions.length) {
+  const index = modules[key].questions.slice(start,end).findIndex((_,i)=>!completed.has(exerciseId(key,start+i)));
+  return index<0 ? start : start+index;
+}
+function moduleMeter(key,showLabel=true) {
+  const {name,questions} = modules[key];
+  const score = scoreFor(key);
+  const text = score + ' / ' + questions.length;
+  return '<span class="module-meter" data-complete="' + (score===questions.length) + '"><span class="module-meter-label">' +
+    (showLabel ? '<span>Concluídos</span>' : '') + '<strong>' + text + '</strong></span><progress value="' + score + '" max="' + questions.length + '"' +
+    (showLabel ? ' aria-label="Conclusão em ' + name + '"' : ' aria-hidden="true"') + '></progress></span>';
+}
+let locationState = {key:'home', mode:'learn', index:0, sample:0, step:0, help:false, helpStep:0, choice:null, feedback:'', finished:false};
+let lastLesson = moduleKeys.includes(saved.lastLesson) ? saved.lastLesson : '';
+let lessonContext = '';
+let visualSlot;
+let taken = [];
+let showCounts = false;
+let answerByTyping = false;
+
+function persist() {
+  try { localStorage.setItem(storageKey, JSON.stringify({completed:[...completed],lastLesson})); } catch {}
+}
+function mark(key) {
+  const m = modules[key];
+  const symbol = m?.sym || '⌂';
+  return '<span class="nav-icon" aria-hidden="true"' + (key==='num' ? ' data-number' : '') + ' style="--tile:' + (m?.tile || '#eee8f9') + ';--tileInk:' + (m?.ink || '#52348b') + '">' + symbol + '</span>';
+}
+function nav() {
+  $('navigation').innerHTML = ['home',...moduleKeys].map(key =>
+    '<button class="nav-btn" type="button" data-go="' + key + '"' + (locationState.key === key ? ' aria-current="page"' : '') + '>' + mark(key) +
+    '<span>' + (modules[key]?.name || 'Início') + '<small>' + (modules[key]?.short || 'Visão geral do curso') + '</small></span></button>').join('');
+  progress();
+}
+function progress() {
+  $('progressText').textContent = completed.size + ' / ' + total;
+  $('progressFill').style.width = 100 * completed.size / total + '%';
+  if ($('mobileProgress')) $('mobileProgress').textContent = completed.size + ' de ' + total + ' atividades';
+}
+function go(key, mode) {
+  resetWritten();
+  resetLineExercise();
+  numberDraft = '';
+  chipsMarked.clear();
+  showCounts = false;
+  taken = [];
+  locationState = {key, mode:mode || (key === 'mix' ? 'practice' : 'learn'), index:0, sample:0, step:0, help:false, helpStep:0, choice:null, feedback:'', finished:false};
+  if (key !== 'home') {
+    lastLesson = key;
+    persist();
+  }
+  if (locationState.mode === 'practice') {
+    locationState.index = firstPending(key);
+    locationState.help = opensWithPieces(key,locationState.index);
+  }
+  render();
+  $('content').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function homepage() {
+  const resume = Boolean(lastLesson);
+  return '<section class="hero" aria-labelledby="heroTitle"><div class="hero-text"><span class="eyebrow">Curso interativo</span><h1 id="heroTitle">Operações<br> básicas</h1><p>Aprenda a ler e escrever números e pratique as quatro operações no seu ritmo.</p><button class="lime" data-action="' + (resume ? 'resume' : 'start') + '"> ' + (resume ? 'Continuar curso' : 'Começar pelos números') + ' <span aria-hidden="true">→</span></button></div>' +
+    '<div class="hero-art" aria-hidden="true"><span class="orbit"></span><span class="orbit second"></span><span class="sparkle a">✦</span><span class="sparkle b">✦</span><span class="sparkle c">✦</span><span class="art-token art-add">+</span><span class="art-token art-sub">−</span><span class="art-token art-mul">×</span><span class="art-token art-div">÷</span></div></section>' +
+    '<div class="section-head"><h2>Trilha de aprendizagem</h2><p id="mobileProgress"></p></div>' +
+    '<button class="review-card number-feature" data-go="num">' + mark('num') + '<span><strong>Números e valor posicional</strong><small>Da unidade à centena de milhar</small></span>' + moduleMeter('num',false) + '<span class="open-arrow" aria-hidden="true">→</span></button><div class="cards">' + moduleKeys.slice(1,5).map(key =>
+      '<button class="lesson-card" data-go="' + key + '">' + mark(key) + '<span class="card-arrow" aria-hidden="true">↗</span><strong>' + modules[key].name + '</strong><span class="card-short">' + modules[key].short + '</span>' + moduleMeter(key,false) + '</button>').join('') +
+    '</div><button class="review-card" data-go="mix">' + mark('mix') + '<span><strong>Revisão das quatro operações</strong><small>6 atividades de situações do dia a dia</small></span><span class="open-arrow" aria-hidden="true">→</span></button>';
+}
+function problem(key,a,b) {
+  const result = {add:()=>a+b,sub:()=>a-b,mul:()=>a*b,div:()=>a/b}[key]();
+  const count = {add:b,sub:b,mul:a,div:result}[key];
+  const expr = a + ' ' + modules[key].sym + ' ' + b;
+  return {key,a,b,result,count,expr};
+}
+function actionText(p) {
+  return {add:'Juntar 1 peça',sub:'Tirar 1 peça',mul:'Montar 1 grupo',div:'Dar 1 peça a cada grupo'}[p.key];
+}
+function pieces(n, {alt=false, removed=[], tap='', offset=0}={}) {
+  let number = offset;
+  return Array.from({length:n},(_,i) => {
+    const gone = removed.includes(i);
+    const style = 'piece' + (gone ? ' removed' : alt ? ' alt' : '');
+    if (!gone) number++;
+    const content = showCounts && !gone ? number : '';
+    return tap && !gone
+      ? '<button type="button" class="' + style + '" data-manip="' + i + '" aria-label="' + tap + ' ' + (i+1) + '">' + content + '</button>'
+      : '<span class="' + style + '" aria-hidden="true">' + content + '</span>';
+  }).join('');
+}
+function set(label,count,html) {
+  return '<div class="set" role="group" aria-label="' + label + ', ' + count + '"><span class="set-title" aria-hidden="true">' + label + '</span><div class="pieces' + (showCounts ? ' numbered' : '') + '">' + html + '</div></div>';
+}
+function visual(p,step,removed=[]) {
+  const {key,a,b,result,count,expr} = p;
+  let groups = '';
+  let message;
+  if (key === 'add') {
+    groups = set('Peças juntas', a+step + ' peças', pieces(a)+pieces(step,{alt:true,offset:a})) + set('Peças para juntar', b-step + ' peças',pieces(b-step,{alt:true,tap:'Juntar peça'}));
+    message = step === 0 ? 'Comece com ' + a + '. Junte ' + b + ' peças, uma por vez.' : (a+step) + ' no grupo. Faltam juntar ' + (b-step) + '.';
+  } else if (key === 'sub') {
+    groups = set('Grupo inicial', a-step + ' peças, ' + step + ' retiradas',pieces(a,{removed,tap:step<count ? 'Tirar peça' : ''}));
+    message = step === 0 ? 'Comece com ' + a + '. Tire ' + b + ' peças, uma por vez.' : (a-step) + ' no grupo. Você já tirou ' + step + '.';
+  } else if (key === 'mul') {
+    groups = Array.from({length:a},(_,i) => set('Grupo ' + (i+1), (i<step ? b : 0) + ' peças',i<step ? pieces(b,{alt:Boolean(i%2)}) : '')).join('');
+    message = step === 0 ? 'Monte ' + a + ' grupos. Coloque ' + b + ' em cada um.' : Array.from({length:step},()=>b).join(' + ') + ' = ' + (step*b) + ' peças.';
+  } else {
+    groups = set('Para repartir',(a-step*b) + ' peças',pieces(a-step*b)) +
+      Array.from({length:b},(_,i) => set('Grupo ' + (i+1),step + ' peças',pieces(step,{alt:true}))).join('');
+    message = step === 0 ? 'Dê 1 peça para cada grupo a cada rodada.' : step + ' em cada grupo. Ainda faltam repartir ' + (a-step*b) + '.';
+  }
+  if (step === count) {
+    message = {add:'Ao todo, ficaram ' + result + ' peças juntas.',sub:result === 0 ? 'Sobrou zero. O grupo ficou vazio.' : 'Sobraram ' + result + ' peças no grupo.',mul:a + ' grupos de ' + b + ' têm ' + result + ' peças ao todo.',div:'Cada grupo recebeu ' + result + ' peças.'}[key];
+  }
+  return '<div class="visual-label">' + (key === 'sub' ? 'As peças com × foram retiradas' : 'Peças da demonstração') + '</div><div class="visual-sets">' + groups + '</div>' +
+    '<p class="visual-message" role="status">' + message + '</p><div class="formula">' + expr + ' = ' + (step === count ? result : '?') + '</div>';
+}
+function demoControls(p,step,prefix) {
+  return '<div class="demo-flow"><div class="row">' +
+    '<button class="primary action-btn" data-action="' + prefix + '-step"' + (step === p.count ? ' disabled' : '') + '>' + actionText(p) + '</button>' +
+    '<button class="soft" data-action="' + prefix + '-reset"' + (step === 0 ? ' disabled' : '') + '>Recomeçar</button>' +
+    '<button type="button" class="soft" data-action="counts" aria-pressed="' + showCounts + '">Numerar peças</button></div></div>';
+}
+function learn() {
+  const {key,sample,step} = locationState;
+  const m = modules[key], p = problem(key,...m.examples[sample]);
+  lessonContext = p.expr + ' = ' + (step === p.count ? p.result : '?');
+  return '<div class="learn-grid"><section class="panel demo"><span class="kicker">Exemplo ' + (sample+1) + ' de ' + m.examples.length + '</span><h2>' + m.short + '</h2><p class="promise">' + m.line + '</p>' +
+    '<div class="visual" id="visualZone">' + visual(p,step,taken) + '</div><div id="visualControls">' + demoControls(p,step,'demo') + '</div></section>' +
+    '<aside class="panel explain"><h3>Como funciona</h3><p>' + m.recap + '</p><div class="row example-nav" aria-label="Escolha o exemplo">' +
+    m.examples.map((_,i) => '<button class="soft" data-sample="' + i + '" aria-pressed="' + (sample === i) + '">Exemplo ' + (i+1) + '</button>').join('') +
+    '' + (writtenExamples[key] ? '<button class="soft" data-action="written">Aprender a armar a conta</button>' : '') + '<button class="primary" data-action="practice">Ir para as atividades →</button></div></aside></div>';
+}
+function currentProblem() {
+  const {key,index} = locationState;
+  const [a,b,statement,op=key] = modules[key].questions[index];
+  return {...problem(op,a,b),statement};
+}
+const writtenExamples = {
+  mul:[[3,2],[12,3],[27,3],[24,12]],
+  div:[[8,2],[84,4],[72,3],[95,4]]
+};
+let written;
+function resetWritten(sample=0) {
+  written = {sample,cursor:0,open:false,note:''};
+}
+function writtenProblem() {
+  if (locationState.mode !== 'written') return currentProblem();
+  const key = locationState.key;
+  const [a,b] = writtenExamples[key][written.sample];
+  return {key,a,b};
+}
+
+function writtenModel(key,a,b) {
+  const cells = [], steps = [];
+  const put = (row,col,value,kind='',span=1) => {
+    const cell = {row,col,value,kind,span,after:steps.length};
+    cells.push(cell);
+    return cell;
+  };
+  const ask = (label,question,answer,hint,explanation,active=[],target=null) => {
+    steps.push({label,question,answer,hint,explanation,active,target});
+  };
+  const positions = (n,end) => Array.from(String(n),(_,i) => end-String(n).length+1+i);
+  const digits = (n,row,end,kind) => positions(n,end).map((col,i) => put(row,col,String(n)[i],kind));
+
+  if (key === 'mul') {
+    const top = Array.from(String(a),Number).reverse();
+    const bottom = Array.from(String(b),Number).reverse();
+    const end = Math.max(String(a*b).length,top.length,bottom.length)+1;
+    const topCells = digits(a,2,end);
+    const bottomCells = digits(b,3,end);
+    put(3,1,'×');
+    put(3,1,'','rule',end);
+    bottom.forEach((factor,shift) => {
+      const row = 4+shift;
+      const place = shift === 0 ? 'unidades' : 'dezenas';
+      const factorCell = bottomCells[bottom.length-1-shift];
+      const carries = [];
+      let carry = 0;
+      if (shift) {
+        ask('Comece pelas dezenas','Quantas unidades tem um múltiplo de 10?',0,
+          'Conte de dez em dez. Observe o último algarismo de 10, 20 e 30.',
+          'O ' + factor + ' da segunda linha vale ' + factor*10 + '. Escreva 0 na casa das unidades antes de multiplicar.',[factorCell],[row,end]);
+        put(row,end,'0','shift');
+      }
+      top.forEach((digit,i) => {
+        const col = end-i-shift;
+        const product = digit*factor+carry;
+        const last = i === top.length-1;
+        const keep = last ? product : product%10;
+        const nextCarry = Math.floor(product/10);
+        const expression = factor + ' × ' + digit + (carry ? ' + ' + carry : '');
+        const active = [factorCell,topCells[top.length-1-i],...(carry ? carries.slice(-1) : [])];
+        const explanation = last ? 'Escreva ' + product + ' nessa posição para terminar a linha.' :
+          'Escreva ' + keep + ' nessa posição.' + (nextCarry ? ' O ' + nextCarry + ' sobe para a coluna à esquerda.' : '');
+        ask(i===0 ? 'Multiplique pelas ' + place : 'Passe para a próxima coluna',
+          'Quanto é ' + expression + '?',product,
+          factor===0 ? 'Zero vezes qualquer número é zero.' : 'Pense em ' + factor + (factor===1 ? ' grupo de ' : ' grupos de ') + digit + (carry ? '. Depois acrescente o ' + carry + ' que subiu.' : '.'),
+          expression + ' = ' + product + '. ' + explanation,active,[row,col]);
+        if (last) digits(keep,row,col,bottom.length===1?'result':'');
+        else put(row,col,String(keep),bottom.length===1?'result':'');
+        if (!last && nextCarry) carries.push(put(1,end-i-1,String(nextCarry),'carry'));
+        carry = nextCarry;
+      });
+      if (shift < bottom.length-1) carries.forEach(cell => {cell.until=steps.length;});
+    });
+    if (bottom.length > 1) {
+      const row = 3+bottom.length;
+      const partials = bottom.map((digit,i)=>digit*a*10**i);
+      put(row,1,'+');
+      put(row,1,'','rule',end);
+      const active = cells.filter(cell=>cell.row>=4 && cell.row<=row && cell.col>1);
+      ask('Some as linhas','Quanto é ' + partials.join(' + ') + '?',a*b,
+        'Alinhe unidades com unidades e dezenas com dezenas. Comece a somar pela direita.',
+        'A soma dos resultados parciais dá o produto final.',active,[row+1,end]);
+      digits(a*b,row+1,end,'result');
+    }
+    return {cells,steps,columns:end,result:'Resultado da multiplicação = ' + a*b};
+  }
+
+  const source = Array.from(String(a),Number);
+  const end = source.length+1;
+  const dividend = digits(a,1,end);
+  const quot = Math.floor(a/b);
+  const divisor = put(1,end+1,String(b),'',Math.max(String(b).length,1));
+  put(1,end+1,'','rule',Math.max(String(quot).length,String(b).length));
+  put(1,end+1,'','divider');
+  put(2,end+1,'','divider');
+  let cursor = 0;
+  let partial = source[cursor];
+  let partCells = [dividend[cursor]];
+  while (partial < b && cursor < source.length-1) {
+    cursor++;
+    partial = partial*10+source[cursor];
+    partCells.push(dividend[cursor]);
+  }
+  if (partCells.length > 1) {
+    ask('Escolha por onde começar','Que número do início de ' + a + ' você vai dividir primeiro?',partial,
+      'O ' + b + ' é maior que ' + source[0] + '. Leia juntos os algarismos destacados.',
+      'Como ' + source[0] + ' é menor que ' + b + ', comece por ' + partial + '.',partCells);
+  }
+  let row = 2;
+  let quotCol = end+1;
+  for (;cursor<source.length;cursor++) {
+    const col = cursor+2;
+    const digit = Math.floor(partial/b);
+    const product = b*digit;
+    const rest = partial-product;
+    ask('Divida','Quantas vezes o ' + b + ' cabe em ' + partial + '?',digit,
+      'Procure o maior múltiplo de ' + b + ' que seja menor ou igual a ' + partial + '.',
+      'Escreva ' + digit + ' no resultado, à direita da chave.',[...partCells,divisor],[2,quotCol]);
+    const q = put(2,quotCol,String(digit),'result');
+    ask('Multiplique','Quanto é ' + digit + ' × ' + b + '?',product,
+      digit===0 ? 'Zero vezes qualquer número é zero.' : 'Pense em ' + digit + (digit===1?' grupo de ':' grupos de ') + b + '.',
+      'Escreva ' + product + ' abaixo de ' + partial + ' para descobrir quanto sobra.',[q,divisor],[row,col]);
+    const subCells = digits(product,row,col);
+    put(row,1,'−');
+    put(row,1,'','rule',col);
+    ask('Subtraia','Quanto é ' + partial + ' − ' + product + '?',rest,
+      'Comece em ' + partial + ' e tire ' + product + '.',
+      'Sobraram ' + rest + (cursor===source.length-1 ? '. Esse é o resto da divisão.' : ' antes de baixar o próximo algarismo.'),[...partCells,...subCells],[row+1,col]);
+    partCells = digits(rest,row+1,col,cursor===source.length-1?'result':'');
+    if (cursor < source.length-1) {
+      const next = source[cursor+1];
+      partial = rest*10+next;
+      ask('Baixe o próximo algarismo','Qual algarismo você vai baixar agora?',next,
+        'Olhe para o algarismo seguinte do número de cima.',
+        'Ao baixar o ' + next + ', passe a dividir ' + partial + '.',dividend.slice(cursor+1,cursor+2),[row+1,col+1]);
+      const lowered = put(row+1,col+1,String(next),'shift');
+      partCells = rest ? [...partCells,lowered] : [lowered];
+      row += 2;
+      quotCol++;
+    }
+  }
+  return {cells,steps,columns:end+Math.max(String(quot).length,String(b).length),result:'Quociente = ' + quot + ' · Resto = ' + a%b};
+}
+
+function renderWritten() {
+  const {key,a,b} = writtenProblem();
+  const {cells,steps,columns,result} = writtenModel(key,a,b);
+  const {cursor,note} = written;
+  const current = steps[cursor], previous = steps[cursor-1];
+  const item = ({row,col,value,kind,span},active=false) =>
+    '<span class="algo-cell ' + kind + (active?' active':'') + '" style="grid-area:' + row + ' / ' + col + ' / span 1 / span ' + span + '">' + value + '</span>';
+  const paper = cells.filter(c => c.after<=cursor && (c.until === undefined || cursor<c.until))
+    .map(c=>item(c,current?.active.includes(c))).join('') +
+    (current?.target ? item({row:current.target[0],col:current.target[1],value:'?',kind:'target',span:1}) : '');
+  const status = note==='hint' ? current.hint : note==='wrong' ? 'Ainda não. Você pode tentar de novo ou abrir a dica.' :
+    note==='empty' ? 'Digite um número para conferir.' : '';
+  return '<div class="algo-grid"><div class="algo-board"><span class="kicker">' + a + ' ' + modules[key].sym + ' ' + b + '</span>' +
+    '<div class="algo-paper" aria-hidden="true" style="--columns:' + columns + '">' + paper + '</div></div>' +
+    '<div class="algo-work">' +
+    (previous ? '<p class="algo-explanation" role="status">' + previous.explanation + '</p>' : '') +
+    (current ? '<span class="kicker">Passo ' + (cursor+1) + ' de ' + steps.length + '</span><h3>' + current.label + '</h3>' +
+      '<form id="writtenForm" class="algo-form" novalidate><label for="writtenAnswer">' + current.question + '</label><div class="row" style="margin-top:7px"><input autocomplete="off" id="writtenAnswer" name="valor" type="text" inputmode="numeric" maxlength="7" aria-describedby="writtenStatus"><button class="primary" type="submit">Conferir</button></div></form>' +
+      '<p id="writtenStatus" class="algo-message' + (note==='wrong'?' retry':'') + '" role="status">' + status + '</p>' :
+      '<h3 tabindex="-1" id="writtenDone">Conta concluída!</h3><p class="algo-result">' + result + '</p>') +
+    '<div class="row algo-actions">' +
+      (current ? '<button type="button" class="soft" data-action="written-hint">Dica</button><button type="button" class="soft" data-action="written-reveal">Ver este passo</button>' : '') +
+      (cursor ? '<button type="button" class="soft" data-action="written-back">Voltar um passo</button><button type="button" class="soft" data-action="written-reset">Recomeçar</button>' : '') + '</div></div></div>';
+}
+
+function writtenLesson() {
+  const {key} = locationState;
+  const [a,b] = writtenExamples[key][written.sample];
+  lessonContext = a + ' ' + modules[key].sym + ' ' + b;
+  return '<section class="panel algorithm"><h2>' + (key==='mul' ? 'Multiplicação em colunas' : 'Divisão pela chave') + '</h2><p class="promise">' +
+    (key==='mul'?'Alinhe unidades com unidades. Comece pela direita.':'O número da esquerda é o que vamos dividir. O da direita é o divisor. Divida, multiplique, subtraia e baixe o próximo algarismo quando houver.') + '</p><div class="row algo-examples" aria-label="Escolher exemplo">' +
+    writtenExamples[key].map(([first,second],i) => '<button class="soft" data-written-sample="' + i + '" aria-pressed="' + (written.sample===i) + '">' + first + ' ' + modules[key].sym + ' ' + second + '</button>').join('') +
+    '</div><div id="writtenWidget">' + renderWritten() + '</div><div class="algo-footer"><button class="primary" data-action="practice">Ir para as atividades →</button></div></section>';
+}
+
+function updateWritten(action,value='') {
+  const {key,a,b} = writtenProblem();
+  const current = writtenModel(key,a,b).steps[written.cursor];
+  const draft = $('writtenAnswer')?.value || '';
+  written.note = '';
+  if (action==='reset') written.cursor = 0;
+  if (action==='back') written.cursor = Math.max(0,written.cursor-1);
+  if (current && action==='hint') written.note = 'hint';
+  if (current && action==='reveal') written.cursor++;
+  if (current && action==='check') {
+    if (!value.trim()) written.note = 'empty';
+    else if (!/^\d+$/.test(value.trim()) || Number(value)!==current.answer) written.note = 'wrong';
+    else written.cursor++;
+  }
+  $('writtenWidget').innerHTML = renderWritten();
+  if (action==='hint') {
+    if ($('writtenAnswer')) $('writtenAnswer').value = draft;
+    $('writtenWidget').querySelector('[data-action="written-hint"]')?.focus({preventScroll:true});
+  } else if (action==='check') {
+    const input = $('writtenAnswer');
+    if (input) {
+      if (written.note==='wrong') {input.value=value; input.select();}
+      input.focus({preventScroll:true});
+    } else $('writtenDone')?.focus({preventScroll:true});
+  } else {
+    const target = action==='reveal' ? $('writtenWidget').querySelector('[data-action="written-reveal"]') : $('writtenAnswer');
+    (target || $('writtenDone'))?.focus({preventScroll:true});
+  }
+}
+
+document.addEventListener('submit',event => {
+  if (event.target.id==='numberForm') {
+    event.preventDefault();
+    checkNumber($('numberAnswer').value);
+    return;
+  }
+  if (event.target.id==='practiceForm') {
+    event.preventDefault();
+    checkPractice($('practiceAnswer').value);
+    return;
+  }
+  if (event.target.id!=='writtenForm') return;
+  event.preventDefault();
+  updateWritten('check',$('writtenAnswer').value);
+});
+
+function answerOptions(p,index) {
+  const candidates = [p.result,p.result-1,p.result+1,p.result+(index%2===0?2:-2),p.result+3,p.result+4];
+  const options = [...new Set(candidates.filter(n=>n>=0))].slice(0,4).sort((a,b)=>a-b);
+  const offset = [1,0,3,2,0,1,2,3][index%8];
+  return options.slice(offset).concat(options.slice(0,offset));
+}
+function practiceStages(key,active) {
+  const buttons = stages.map(({title},i) => {
+    const start = i*blockSize;
+    const score = scoreFor(key,start,start+blockSize);
+    return '<button type="button" class="stage-button" data-stage="' + i + '"' + (active===i ? ' aria-current="step"' : '') + '>' +
+      '<span>' + title + '</span><small>' + score + ' de ' + blockSize + ' concluídos</small></button>';
+  }).join('');
+  return '<nav class="stage-nav" aria-label="Blocos de exercícios">' + buttons + '</nav>' +
+    '<p class="stage-note">' + stages[active].directions[key] + '</p>';
+}
+function practiceAnswers(p,index,isRight) {
+  const {choice,feedback} = locationState;
+  if (answerByTyping) {
+    return '<form class="practice-entry" id="practiceForm" novalidate><label for="practiceAnswer">Sua resposta</label><div class="row">' +
+      '<input id="practiceAnswer" type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="' + (choice ?? '') + '"' +
+      (isRight ? ' readonly' : '') + '><button type="submit" class="primary"' + (isRight ? ' disabled' : '') + '>Conferir</button></div></form>';
+  }
+  return '<div class="answers">' + answerOptions(p,index).map(n => '<button type="button" class="choice' +
+    (choice===n ? ' ' + feedback : '') + '" data-answer="' + n + '"' + (isRight ? ' disabled' : '') + '>' + n + '</button>').join('') + '</div>';
+}
+function checkPractice(raw) {
+  if (locationState.feedback==='right') return;
+  const value = String(raw).trim();
+  const n = /^\d{1,3}$/.test(value) ? Number(value) : null;
+  const correct = n === currentProblem().result;
+  Object.assign(locationState,{choice:n,feedback:correct ? 'right' : n===null ? 'invalid' : 'wrong'});
+  if (correct) {
+    completed.add(exerciseId(locationState.key,locationState.index));
+    persist();
+  }
+  render();
+  if (answerByTyping && !correct) {
+    $('practiceAnswer').focus({preventScroll:true});
+    $('practiceAnswer').select();
+  } else {
+    const message = $('feedback');
+    message.tabIndex = -1;
+    message.focus({preventScroll:true});
+  }
+}
+
+function opensWithPieces(key,index) {
+  return key !== 'mix' && key !== 'num' && index < 3;
+}
+function practice() {
+  const {key,index,help,helpStep,choice,feedback,finished} = locationState;
+  const {questions} = modules[key];
+  if (finished) {
+    const score = scoreFor(key);
+    const next = moduleKeys[moduleKeys.indexOf(key)+1];
+    lessonContext = '';
+    return '<section class="panel finish"><span class="kicker">' + modules[key].name + '</span><h2>' + (score === questions.length ? 'Muito bem! Você concluiu este módulo.' : 'Você chegou ao fim da rodada.') + '</h2><p>Você resolveu ' + score + ' de ' + questions.length + ' atividades deste módulo.</p><div class="row"><button class="primary" data-action="repeat">' + (score < questions.length ? 'Ver questões que faltam' : 'Praticar de novo') + '</button><button class="soft" data-go="' + (next || 'home') + '">' + (next ? 'Ir para ' + modules[next].name + ' →' : 'Voltar ao início') + '</button></div></section>';
+  }
+  const p = currentProblem();
+  lessonContext = p.statement || p.expr + ' = ?';
+  const isRight = feedback === 'right';
+  const hasWritten = Boolean(writtenExamples[p.key]);
+  const hasLine = p.key==='add' || p.key==='sub';
+  const status = isRight ? 'Você acertou. ' + p.expr + ' = ' + p.result + '.' :
+    feedback === 'invalid' ? 'Digite um número inteiro para conferir.' :
+    feedback === 'wrong' ? 'Ainda não. Tente outra resposta ou use uma das ajudas.' : answerByTyping ? 'Digite o resultado.' : 'Escolha uma resposta.';
+  const stage = Math.floor(index/blockSize);
+  const start = stage*blockSize;
+  const inlineHelp = opensWithPieces(key,index);
+  const piecesHelp = '<div class="help practice-pieces' + (inlineHelp?' first-pieces':'') + '" id="helpArea"' + (help ? '' : ' hidden') +
+    '><h3>' + modules[p.key].line + '</h3><div class="visual" id="visualZone">' + visual(p,helpStep,taken) +
+    '</div><div id="visualControls">' + demoControls(p,helpStep,'help') + '</div></div>';
+  const choices = questions.slice(start,start+blockSize).map((_,i) => {
+    const number = start+i;
+    const done = completed.has(exerciseId(key,number));
+    return '<button data-index="' + number + '" aria-label="Atividade ' + (number+1) + (done ? ', resolvida' : '') + '"' +
+      (number===index ? ' aria-current="step"' : '') + (done ? ' class="done"' : '') + '>' + (number+1) + '</button>';
+  }).join('');
+  return '<section class="panel activity">' + (key==='mix' ? '' : practiceStages(key,stage)) +
+    '<div class="exercise-bar"><span class="kicker">Atividade ' + (index+1) + ' de ' + questions.length + '</span><div class="exercise-index" aria-label="Escolher atividade">' + choices +
+    '</div></div><h2>Qual é a resposta?</h2>' + (p.statement ? '<p class="question">' + p.statement + '</p>' : '') +
+    (key === 'mix' && !isRight ? '' : '<div class="formula">' + p.expr + ' = ' + (isRight ? p.result : '?') + '</div>') +
+    (inlineHelp ? piecesHelp : '') + practiceAnswers(p,index,isRight) +
+    '<p id="feedback" class="feedback ' + feedback + '" role="status">' + status + '</p>' +
+    (!isRight ? '<button type="button" class="input-mode" data-action="answer-mode">' + (answerByTyping ? 'Mostrar alternativas' : 'Prefiro digitar') + '</button>' : '') +
+    '<div class="row"><button class="soft" data-action="help" aria-expanded="' + help + '" aria-controls="helpArea">' +
+    (help ? 'Ocultar peças' : 'Ajuda com peças') + '</button>' +
+    (hasLine ? '<button type="button" class="soft" data-action="line-help" aria-expanded="' + jumpHelpOpen + '" aria-controls="lineHelp">' + (jumpHelpOpen?'Ocultar reta':'Ajuda com a reta') + '</button>' : '') +
+    (hasWritten ? '<button class="soft" data-action="written-help" aria-expanded="' + written.open + '" aria-controls="writtenArea">' + (written.open ? 'Fechar conta armada' : 'Ajuda com conta armada') + '</button>' : '') + '<button class="' + (isRight?'primary':'soft') + '" data-action="next">' + (index+1 === questions.length ? 'Ver progresso' : isRight ? 'Próxima atividade →' : 'Pular por enquanto') + '</button></div>' +
+    (inlineHelp ? '' : piecesHelp) +
+    (hasLine ? '<section class="line-help" id="lineHelp"' + (jumpHelpOpen?'':' hidden') + '>' + (jumpHelpOpen?jumpLine(p,jumpsMade):'') + '</section>' : '') +
+    (hasWritten ? '<section class="help algo-inline algorithm panel" id="writtenArea"' + (written.open ? '' : ' hidden') + '><h2>Conta armada</h2><div class="promise" id="writtenWidget">' + (written.open ? renderWritten() : '') + '</div></section>' : '') + '</section>';
+}
+function render() {
+  const {key,mode} = locationState;
+  if (key === 'home') {
+    lessonContext = '';
+    $('content').innerHTML = homepage();
+  } else {
+    const m = modules[key];
+    const tabs = key === 'mix' ? '' : '<div class="tabs" aria-label="Etapa da aula"><button data-action="learn" aria-pressed="' + (mode==='learn') + '">Aprender</button>' + (key==='num' ? '<button data-action="build" aria-pressed="' + (mode==='build') + '">Montar números</button><button data-action="line" aria-pressed="' + (mode==='line') + '">Reta numérica</button>' : '') + (writtenExamples[key] ? '<button data-action="written" aria-pressed="' + (mode==='written') + '">Conta armada</button>' : '') + '<button data-action="practice" aria-pressed="' + (mode==='practice') + '">Praticar</button></div>';
+    $('content').innerHTML = '<section class="lesson-head">' + mark(key) + '<div><h1>' + m.name + '</h1><p>' + m.short + '</p></div>' + moduleMeter(key) + '</section>' + tabs + (key==='num' ? (mode==='learn'?groupingLesson():mode==='build'?buildLesson():mode==='line'?lineLesson():numberPractice()) : mode==='learn'?learn():mode==='written'?writtenLesson():practice());
+  }
+  if (key==='num' && mode==='practice' && !locationState.finished && $('numberAnswer')) $('numberAnswer').value = numberDraft;
+  visualSlot = $('visualZone');
+  nav();
+}
+function selectQuestion(index,finished=false) {
+  resetWritten();
+  resetLineExercise();
+  numberDraft = '';
+  chipsMarked.clear();
+  taken = [];
+  Object.assign(locationState,{index,help:!finished && opensWithPieces(locationState.key,index),helpStep:0,choice:null,feedback:'',finished});
+  render();
+  $('content').querySelector('.activity h2,.finish h2')?.setAttribute('tabindex','-1');
+  $('content').querySelector('.activity h2,.finish h2')?.focus({preventScroll:true});
+}
+function updateVisual(prefix,reset,selected) {
+  const demo = prefix === 'demo';
+  const field = demo ? 'step' : 'helpStep';
+  const p = demo ? problem(locationState.key,...modules[locationState.key].examples[locationState.sample]) : currentProblem();
+  const step = reset ? 0 : Math.min(p.count,locationState[field]+1);
+  if (reset) taken = [];
+  else if (p.key === 'sub' && step > locationState[field]) {
+    const piece = selected ?? Array.from({length:p.a},(_,i)=>i).reverse().find(i=>!taken.includes(i));
+    taken.push(piece);
+  }
+  locationState[field] = step;
+  visualSlot.innerHTML = visual(p,step,taken);
+  $('visualControls').innerHTML = demoControls(p,step,prefix);
+  const nextAction = p.count===0 ? 'counts' : prefix + '-' + (step === p.count ? 'reset' : 'step');
+  $('visualControls').querySelector('[data-action="' + nextAction + '"]').focus({preventScroll:true});
+  if (demo) lessonContext = p.expr + ' = ' + (step===p.count ? p.result : '?');
+}
+document.addEventListener('change',event=>{
+  if (event.target.id!=='lineScale') return;
+  lineScale = Number(event.target.value);
+  linePosition = 0;
+  lessonContext = 'Reta numérica · '+lineOptions[lineScale];
+  $('lineExplorer').innerHTML = explorerLine();
+});
+document.addEventListener('click',event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const {go:destination,action,sample,index,answer,manip,writtenSample,stage} = button.dataset;
+  if (destination) return go(destination);
+  if (!$('content').contains(button)) return;
+  if (lineControls(button)) return;
+  if (locationState.key==='num' && onNumberClick(button)) return;
+  if (writtenSample !== undefined) {
+    resetWritten(Number(writtenSample));
+    render();
+    $('content').querySelector('[data-written-sample="' + writtenSample + '"]').focus({preventScroll:true});
+    return;
+  }
+  if (manip !== undefined) return updateVisual(locationState.mode === 'learn' ? 'demo' : 'help',false,Number(manip));
+  if (sample !== undefined) {
+    taken = [];
+    Object.assign(locationState,{sample:Number(sample),step:0});
+    render();
+    $('content').querySelector('[data-sample="' + sample + '"]').focus({preventScroll:true});
+    return;
+  }
+  if (stage !== undefined) {
+    const start = Number(stage)*blockSize;
+    return selectQuestion(firstPending(locationState.key,start,start+blockSize));
+  }
+  if (index !== undefined) return selectQuestion(Number(index));
+  if (answer !== undefined) return checkPractice(answer);
+  if (action === 'answer-mode') {
+    answerByTyping = !answerByTyping;
+    render();
+    ($('practiceAnswer') || $('content').querySelector('[data-action="answer-mode"]')).focus({preventScroll:true});
+    return;
+  }
+  if (action === 'start') return go('num');
+  if (action === 'resume') return go(lastLesson,scoreFor(lastLesson)>0 ? 'practice' : undefined);
+  if (action === 'learn' || action === 'practice' || action === 'written' || action==='build' || action==='line') {
+    if (locationState.mode === action) return;
+    locationState.mode = action;
+    resetWritten();
+    if (action === 'practice') {
+      const {key} = locationState;
+      return selectQuestion(firstPending(key));
+    }
+    taken = [];
+    locationState.step = 0;
+    render();
+    return $('content').querySelector('.tabs button[aria-pressed="true"]').focus({preventScroll:true});
+  }
+  if (action === 'next') {
+    const {key,index:i} = locationState;
+    return selectQuestion(i+1,i+1 >= modules[key].questions.length);
+  }
+  if (action === 'repeat') return go(locationState.key,'practice');
+  if (action === 'help') {
+    locationState.help = !locationState.help;
+    $('helpArea').hidden = !locationState.help;
+    button.setAttribute('aria-expanded',String(locationState.help));
+    button.textContent = locationState.help ? 'Ocultar peças' : 'Ajuda com peças';
+    if (locationState.help) $('helpArea').scrollIntoView({block:'nearest'});
+  }
+  if (action === 'counts') {
+    showCounts = !showCounts;
+    const practiceMode = locationState.mode==='practice';
+    const p = practiceMode ? currentProblem() : problem(locationState.key,...modules[locationState.key].examples[locationState.sample]);
+    visualSlot.innerHTML = visual(p,practiceMode ? locationState.helpStep : locationState.step,taken);
+    button.setAttribute('aria-pressed',String(showCounts));
+    return;
+  }
+  if (action === 'written-help') {
+    written.open = !written.open;
+    $('writtenArea').hidden = !written.open;
+    button.setAttribute('aria-expanded',String(written.open));
+    button.textContent = written.open ? 'Fechar conta armada' : 'Ajuda com conta armada';
+    if (written.open) {
+      $('writtenWidget').innerHTML = renderWritten();
+      $('writtenArea').scrollIntoView({block:'nearest'});
+    }
+    return;
+  }
+  if (action?.startsWith('written-')) return updateWritten(action.slice(8));
+  if (action?.endsWith('-step') || action?.endsWith('-reset')) {
+    const [prefix,kind] = action.split('-');
+    updateVisual(prefix,kind === 'reset');
+  }
+});
+$('homeBrand').onclick = () => go('home');
+$('full').onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+    else throw new Error('fullscreen unavailable');
+  } catch {
+    const active = document.body.classList.toggle('presentation');
+    $('full').setAttribute('aria-pressed',String(active));
+    $('full').title = active ? 'Sair do modo apresentação' : 'Tela cheia';
+    $('full').setAttribute('aria-label',$('full').title);
+    $('full').querySelector('.full-label').textContent = active ? 'Sair da apresentação' : 'Tela cheia';
+  }
+};
+document.addEventListener('fullscreenchange',() => {
+  const active = Boolean(document.fullscreenElement);
+  $('full').setAttribute('aria-pressed',String(active));
+  $('full').setAttribute('aria-label',active?'Sair da tela cheia':'Tela cheia');
+  $('full').querySelector('.full-label').textContent = active ? 'Sair da tela cheia' : 'Tela cheia';
+});
+
+const board = $('board');
+const canvas = $('canvas');
+const ctx = canvas.getContext('2d');
+const colors = [
+  ['Branco','#faf7ff'],['Amarelo','#ffe181'],['Verde','#a8f5a0'],
+  ['Azul','#8deaff'],['Rosa','#ff9fce'],['Lilás','#cab1ff']
+];
+let colorIndex = 0;
+let erasing = false;
+const strokes = [];
+let drawing = null;
+let pointerId;
+let canvasWidth = 0;
+let canvasHeight = 0;
+$('palette').innerHTML = colors.map(([name,color],i) =>
+  '<button type="button" data-color="' + i + '" aria-label="' + name + '" title="' + name + '" aria-pressed="' + (i===0) + '" style="--swatch:' + color + '"></button>').join('');
+function boardTools() {
+  $('pen').setAttribute('aria-pressed',String(!erasing));
+  $('eraser').setAttribute('aria-pressed',String(erasing));
+  $('undo').disabled = !strokes.length;
+  const lastClear = strokes.findLastIndex(stroke => stroke.clear);
+  $('clear').disabled = strokes.length <= lastClear+1;
+  $('palette').querySelectorAll('button').forEach((button,i) =>
+    button.setAttribute('aria-pressed',String(!erasing && i===colorIndex)));
+}
+function paint(stroke,startAt=0) {
+  ctx.globalCompositeOperation = stroke.erase ? 'destination-out' : 'source-over';
+  ctx.strokeStyle = ctx.fillStyle = stroke.color;
+  ctx.lineWidth = stroke.erase ? 36 : 4;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  const points = stroke.points;
+  if (points.length === 1) {
+    const [x,y] = points[0];
+    ctx.beginPath();
+    ctx.arc(x*canvasWidth,y*canvasHeight,ctx.lineWidth/2,0,2*Math.PI);
+    ctx.fill();
+    return;
+  }
+  ctx.beginPath();
+  const [firstX,firstY] = points[startAt];
+  ctx.moveTo(firstX*canvasWidth,firstY*canvasHeight);
+  for (let i=startAt+1;i<points.length;i++) {
+    const [x,y] = points[i];
+    ctx.lineTo(x*canvasWidth,y*canvasHeight);
+  }
+  ctx.stroke();
+}
+function redraw() {
+  ctx.clearRect(0,0,canvasWidth,canvasHeight);
+  const lastClear = strokes.findLastIndex(stroke => stroke.clear);
+  strokes.slice(lastClear+1).forEach(stroke => paint(stroke));
+}
+function resizeBoard() {
+  if (!board.open) return;
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  canvasWidth = rect.width;
+  canvasHeight = rect.height;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(rect.width*ratio);
+  canvas.height = Math.round(rect.height*ratio);
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  redraw();
+}
+function pointerPosition(event) {
+  const r = canvas.getBoundingClientRect();
+  return [(event.clientX-r.left)/r.width,(event.clientY-r.top)/r.height];
+}
+canvas.addEventListener('pointerdown',event => {
+  if (drawing || event.button !== 0) return;
+  pointerId = event.pointerId;
+  canvas.setPointerCapture(pointerId);
+  drawing = {erase:erasing,color:colors[colorIndex][1],points:[pointerPosition(event)]};
+  strokes.push(drawing);
+  paint(drawing);
+  boardTools();
+});
+canvas.addEventListener('pointermove',event => {
+  if (!drawing || event.pointerId !== pointerId) return;
+  const first = drawing.points.length-1;
+  const events = event.getCoalescedEvents?.();
+  (events?.length ? events : [event]).forEach(e => drawing.points.push(pointerPosition(e)));
+  paint(drawing,first);
+});
+for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+  canvas.addEventListener(type,event => {
+    if (event.pointerId === pointerId) drawing = null;
+  });
+}
+$('boardOpen').onclick = () => {
+  $('boardContext').textContent = lessonContext;
+  $('boardContext').hidden = !lessonContext;
+  $('boardContext').title = lessonContext;
+  board.showModal();
+  resizeBoard();
+};
+$('boardClose').onclick = () => board.close();
+board.addEventListener('close',() => { drawing = null; });
+$('pen').onclick = () => { erasing = false; boardTools(); };
+$('eraser').onclick = () => { erasing = true; boardTools(); };
+$('palette').onclick = event => {
+  const swatch = event.target.closest('[data-color]');
+  if (!swatch) return;
+  colorIndex = Number(swatch.dataset.color);
+  erasing = false;
+  boardTools();
+};
+$('undo').onclick = () => { drawing = null; strokes.pop(); redraw(); boardTools(); };
+$('clear').onclick = () => { drawing = null; strokes.push({clear:true}); redraw(); boardTools(); };
+new ResizeObserver(resizeBoard).observe(canvas.parentElement);
+boardTools();
+
+const timer = $('timer');
+let leftMs = Number($('duration').value)*1000;
+let deadline = null;
+let timerInterval;
+let expired = false;
+let audio;
+let tone;
+function clock(ms) {
+  const seconds = Math.max(0,Math.ceil(ms/1000));
+  return String(Math.floor(seconds/60)).padStart(2,'0') + ':' + String(seconds%60).padStart(2,'0');
+}
+function timerDisplay() {
+  const formatted = clock(leftMs);
+  $('timerFace').value = formatted;
+  $('miniClock').textContent = deadline !== null || expired ? formatted : '';
+  $('timerRun').textContent = deadline !== null ? 'Pausar' : expired ? 'Iniciar de novo' : leftMs < Number($('duration').value)*1000 ? 'Continuar' : 'Iniciar';
+  $('timerMsg').textContent = expired ? 'Tempo encerrado.' : '';
+  $('duration').disabled = deadline !== null;
+}
+function stopAlarm() {
+  if (tone) {
+    tone.stop();
+    tone = null;
+  }
+}
+function alarm() {
+  if (!$('timerSound').checked || !audio || audio.state !== 'running') return;
+  stopAlarm();
+  const start = audio.currentTime;
+  const os = audio.createOscillator(), gain = audio.createGain();
+  os.type = 'sine';
+  os.frequency.value = 620;
+  os.connect(gain);
+  gain.connect(audio.destination);
+  gain.gain.setValueAtTime(0,start);
+  for (let i=0;i<6;i++) {
+    const time = start+i*.5;
+    gain.gain.setValueAtTime(0,time);
+    gain.gain.linearRampToValueAtTime(.13,time+.03);
+    gain.gain.linearRampToValueAtTime(0,time+.38);
+  }
+  gain.gain.linearRampToValueAtTime(0,start+3);
+  tone = os;
+  os.onended = () => { if (tone===os) tone = null; };
+  os.start(start);
+  os.stop(start+3);
+}
+function tick() {
+  if (deadline === null) return;
+  leftMs = Math.max(0,deadline-Date.now());
+  if (!leftMs) {
+    deadline = null;
+    clearInterval(timerInterval);
+    expired = true;
+    $('timerAlert').textContent = 'Tempo encerrado. Você pode continuar.';
+    alarm();
+  }
+  timerDisplay();
+}
+function resetTimer() {
+  clearInterval(timerInterval);
+  deadline = null;
+  leftMs = Number($('duration').value)*1000;
+  expired = false;
+  $('timerAlert').textContent = '';
+  stopAlarm();
+  timerDisplay();
+}
+$('timerOpen').onclick = () => { tick(); timer.showModal(); };
+$('timerClose').onclick = () => timer.close();
+$('timerReset').onclick = resetTimer;
+$('duration').onchange = resetTimer;
+$('timerSound').onchange = () => {
+  if (!$('timerSound').checked) stopAlarm();
+};
+$('timerRun').onclick = () => {
+  if (deadline !== null) {
+    tick();
+    if (deadline === null) return;
+    clearInterval(timerInterval);
+    deadline = null;
+  } else {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (Audio) {
+      try {
+        audio ||= new Audio();
+        audio.resume().catch(() => {});
+      } catch {}
+    }
+    if (expired) resetTimer();
+    deadline = Date.now()+leftMs;
+    timerInterval = setInterval(tick,150);
+  }
+  timerDisplay();
+};
+document.addEventListener('visibilitychange',tick);
+timerDisplay();
+resetWritten();
+render();
+</script>
+</body>
+</html>
